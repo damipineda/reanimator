@@ -89,14 +89,17 @@
       <ul class="summary" aria-label="Result summary">
         <li class="ok"><span class="label">Matched:</span>
           free-fall and crash-tilt. The rebuild and the real original both crash at 12.7 m/s
-          (original run 3 times).</li>
+          (original run 3 times). Neither uses thrust, so they check gravity and crash
+          classification, not thrust control.</li>
         <li class="bad"><span class="label">Did not match:</span>
-          soft-landing. Both land softly, but the original touches down at 0.5&ndash;1.1 m/s and the
-          rebuild at 0.23 m/s, a gap larger than measurement noise explains. Overall verdict:
-          <strong>FAIL</strong>, so not equivalent.</li>
+          soft-landing, the only scenario with thrust. The original lands softly (0.5&ndash;1.1 m/s).
+          The rebuild also lands softly when it lands (0.2&ndash;1.1 m/s in earlier runs), but in our
+          latest six runs it did not touch down within 24 s. The strict check fails. Overall verdict:
+          <strong>FAIL</strong>.</li>
         <li class="open"><span class="label">Not established:</span>
-          only 3 scripted scenarios were measured, and the cause of the soft-landing gap is
-          unresolved (nothing was tuned to hide it).</li>
+          why. This scenario shifts about 0.09 m/s per 10 ms of burn timing, so our ~50 ms timing
+          jitter cannot tell a real difference from noise. Only 3 scenarios were measured;
+          nothing was retuned.</li>
       </ul>
       <p class="more-hint">Evidence, assumptions, strings and logs are in the collapsible sections below.</p>
 
@@ -194,11 +197,11 @@
         <tr>
           <td><code>soft-landing</code></td>
           <td>0.5–1.1 m/s, <code>soft</code><br/><span style="color:#555;font-size:0.85em;">(<code>verify.mjs</code>: 0.5, 1.0 m/s + 1 unreadable; <code>three-way-aligned</code>: 1.0, 0.7, 1.1 m/s)</span></td>
-          <td>0.23 m/s, <code>softLanded</code></td>
+          <td>0.23 m/s in this run; 0.2&ndash;1.1 m/s in earlier runs; no touchdown within 24 s in the latest six (<code>softLanded</code> when it lands)</td>
           <td><em>Landing speed &amp; category not measured in aligned run</em><br/><span style="color:#555;font-size:0.85em;">(aligned time-series logged alt/thrust/range/fuel only, reaching 0 m by t=12000ms with 782.8 kg fuel; unaligned 3-run baseline: 4.5–4.6 m/s, <code>hardLanded</code>)</span></td>
           <td>
             Category: <span class="matches">MATCH</span><br/>
-            Magnitude: <span class="diverges">DIVERGES</span> (0.5–1.1 vs. 0.23 m/s)<br/>
+            Magnitude: <span class="diverges">DIVERGES</span> on the strict single-run check (0.5–1.1 vs. 0.2–1.1 m/s; not resolvable at our timing precision)<br/>
             Strict verdict: <span class="diverges">FAIL</span>
           </td>
         </tr>
@@ -220,12 +223,19 @@
         (~37 m vs. ~40.5 m at t=3500ms, left as a known open gap). Separately, a multi-round
         investigation into how the REAL original behaves on <code>soft-landing</code> uncovered and
         fixed three harness bugs (accidental PASS, unaligned click-settle delay, and OCR blocking
-        the real-time key loop): with those fixed, <strong>the original DOES land softly across
-        repeated runs</strong> (0.5–1.1 m/s) - matching the hand-built reference's outcome
-        category (<code>soft</code>), though the exact magnitude still diverges (original
-        0.5–1.1 m/s vs. hand-built 0.23 m/s) by more than measurement noise alone explains, so the
-        strict verdict remains <code>FAIL</code> and the root cause (starting at t=3800ms when thrust
-        engages) is documented as open rather than tuned away. Full numbers and account:
+        the real-time key loop; the second made &ldquo;the original never lands&rdquo; look perfectly
+        stable across 6 runs): with those fixed, <strong>the original does land softly across
+        repeated runs</strong> (0.5–1.1 m/s), matching the rebuild's outcome category
+        (<code>soft</code>). <strong>Retraction:</strong> an earlier version of this page said the
+        remaining speed gap was larger than measurement noise explains, and that it began when thrust
+        engages at t=3800 ms. Neither is supported. A deterministic sweep of the rebuild's physics
+        (<code>src/verify/sensitivity-sweep.mjs</code>) shows landing speed moving about 0.09 m/s per
+        10 ms of burn timing, and across burn starts of 3.50–4.10 s, 17 of 61 never land while the rest
+        land at 0.23–3.33 m/s. With ~50 ms of timing jitter (about 0.45 m/s of landing speed), this
+        measurement cannot separate a real difference from noise, and in the corrected series the
+        original and rebuild altitudes agree within about 1 m. The strict verdict stays
+        <code>FAIL</code> because the rule was fixed before measuring; the scenario and verdict were not
+        retuned to pass. Full numbers and account:
         <a href="../docs/verifier-report.html#ai-only" target="_blank">verifier report, "Hand-built
         reference vs. AI-only rebuild"</a>, <a href="../docs/verifier-report.html#noise-floor" target="_blank">"Measurement noise floor"</a>, and <code>docs/KIRO_NOTES.md</code>.
       </p>

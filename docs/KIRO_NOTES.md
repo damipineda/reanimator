@@ -932,6 +932,8 @@ script, so `hardLanded` vs `softLanded` is a real, different-in-kind
 mismatch, not resolved by the alignment fix - just correctly explained by
 it instead of being masked by it.
 
+> **[WITHDRAWN, see 'Retraction' below]** The next paragraph's conclusion that the divergence begins when thrust engages at t=3800 ms, and that it points at the physics integration, came from a series that still had OCR blocking the real-time loop. It is not supported by the corrected series.
+
 **First moment of divergence, and what changed there:** altitude tracks
 within ~0.6m between the original and the aligned hand-built rebuild
 for the entire free-fall phase (t=0 to t=3700ms - e.g. t=2000: 47m vs.
@@ -1168,6 +1170,8 @@ clean, confident-looking, completely wrong conclusion if left unchecked:
    3/3 runs (0.5–1.1 m/s across aligned runs), matching the hand-built
    rebuild's outcome category (`soft`).
 
+> **[WITHDRAWN, see 'Retraction' below]** The claims in this note that the magnitude gap is a real divergence that starts when thrust engages (t=3800 ms), and that the rebuild's speed is 0.23 m/s, are withdrawn. The FAIL verdict itself is unchanged.
+
 **Open root-cause note (kept unresolved, not tuned away):** With all three
 harness bugs fixed, `soft-landing` is a **two-level** result — outcome
 category **MATCH** (both `soft`), magnitude **DIVERGES** (original
@@ -1185,6 +1189,50 @@ The AI-only rebuild's residual alignment gap (`~37m` vs. `~40.5m` at
 `t=3500ms` under `vy-value` polling, and final landing speed/category
 not measured in the aligned run) also remains open.
 
+### Retraction: the soft-landing gap is not shown to be a physics difference
+
+Found in a final review of our own claims (2 Dec 2026), before submission. The earlier text
+(here, in `web/index.html` and in `docs/verifier-report.html`) said the soft-landing speed gap
+was "larger than measurement noise explains" and "starts when thrust engages at t=3800 ms". Both
+statements are withdrawn. What the data supports:
+
+- **The rebuild's 0.23 m/s is not a stable value.** It is one run. Earlier runs landed at
+  0.2-1.1 m/s, and in the six most recent runs (five in a loop plus one diagnostic, same aligned
+  driver as the official pipeline) the rebuild did not touch down within the 24 s checkpoint: at
+  14 s it was 1.96 m up, descending at 1.24 m/s with constant thrust, decelerated before reaching
+  the ground, and was climbing (13 m) by 24 s.
+- **The scenario is ill-conditioned.** `src/verify/sensitivity-sweep.mjs` (deterministic, the
+  rebuild's own `physics.js`, fixed ticks, only the burn start varied): landing speed grows about
+  0.09 m/s per 10 ms of burn timing (least-squares slope over burn starts 3.70-3.82 s: 0.090,
+  0.090, 0.084 m/s per 10 ms for ticks of 35, 40 and 45 ms; e.g. 0.79 m/s at 3.70 s, 1.27 at
+  3.74 s, 1.91 at 3.82 s). Over burn starts of 3.50-4.10 s (61 variants, tick 40 ms) 17 never land
+  within 24 s and 44 land, at 0.23-3.33 m/s; the cut-off between landing and not landing is near
+  3.67 s (3.66-3.68 s across tick sizes). A first version of this script reported a median change
+  of 0.000 m/s per 10 ms; that is a quantization artifact (a 10 ms shift often does not change
+  which 40 ms tick the burn falls on), so it was replaced by the slope and is not cited.
+- **Our timing jitter is the same order as the gap.** The noise-floor section measured about
+  50 ms of scheduling jitter (up to ~220 ms during the key burst). At 0.09 m/s per 10 ms that is
+  roughly 0.45 m/s of landing-speed uncertainty from timing alone, against an observed gap of
+  0.5-1.1 m/s (original) vs 0.2-1.1 m/s (rebuild across runs). The earlier noise analysis only
+  converted jitter into ALTITUDE error (<2 m), which was the wrong quantity for this verdict.
+- **The "first gap at t=3800 ms" came from a contaminated series.** It was measured while OCR
+  still blocked the real-time loop. In the corrected, OCR-decoupled series the original and the
+  rebuild agree within about 1 m (32 vs 31.86 m at 5 s, 27 vs 26.85 m at 6 s, 22 vs 22.12 m at
+  7 s).
+
+What stays: the strict verdict is **FAIL** (the rule was fixed before measuring, and the scenario
+and verdict were deliberately not retuned to pass), the outcome category matches (both soft), and
+free-fall / crash-tilt are PASS at 12.7 m/s. What changes: we no longer claim the gap is a
+real physics difference, and we say what we can say instead: this measurement cannot separate a
+real difference from timing noise. Also qualified: the two PASS scenarios have no thrust at all
+(tilting an unpowered lander changes nothing physically), so they validate gravity and crash
+classification, not thrust control; the only thrust scenario is the ill-conditioned one. The
+verdict "equivalent" is therefore neither established nor refuted for thrust.
+
+How this surfaced: a draft project description repeated "rebuild 0.23 m/s" as a fixed number. Before
+accepting it I re-ran the rebuild; it did not reproduce, which led to the sweep above. Two earlier
+sentences in this file now carry a WITHDRAWN marker instead of being deleted, so the history stays
+readable.
 ### Demo page, verified Node-independent + prepared for GitHub Pages
 
 Checked that `web/index.html` depends on nothing Node-specific: every

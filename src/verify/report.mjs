@@ -107,7 +107,7 @@ function scenarioSection(scenario, result) {
       </tr>
       <tr>
         <td>Magnitude match</td>
-        <td colspan="5">${twoLevelBadge(magnitudeLevel)} ${scenario.id === 'soft-landing' ? '(original 0.5-1.1 m/s across aligned runs [0.5-1.0 m/s in verify.mjs], rebuild 0.23 m/s)' : ''}</td>
+        <td colspan="5">${twoLevelBadge(magnitudeLevel)} ${scenario.id === 'soft-landing' ? '(original 0.5-1.1 m/s across aligned runs [0.5-1.0 m/s in verify.mjs]; rebuild 0.23 m/s in this run, 0.2-1.1 m/s in earlier runs, no touchdown in 24 s in the latest six - not a stable value)' : ''}</td>
       </tr>
     </table>
     <p class="note"><strong>OCR limits on this scenario:</strong> ${ocrNote(scenario.id, d)}</p>
@@ -117,34 +117,26 @@ function scenarioSection(scenario, result) {
 function ocrNote(id, d) {
   if (id === 'soft-landing') {
     return (
-      "VERDICT: DIVERGES (on exact landing speed, not on category). This scenario's methodology " +
-      "went through three corrections, each one found and fixed rather than papered over - full " +
-      "account in docs/KIRO_NOTES.md: (1) the original first appeared to 'never land' - this was " +
-      "a ~220ms settle delay in the click helper landing BEFORE t0 instead of after, enough to " +
-      "tip this knife-edge 'suicide burn' scenario every time; (2) fixed, it then appeared to " +
-      "land HARD at 2.8 m/s, diverging from the rebuild's SOFT ~1.0 m/s - but that run still had " +
-      "OCR running synchronously inside the real-time scripted-event loop, which was quietly " +
-      "delaying later keypresses by up to ~970ms; (3) with OCR fully decoupled from timing AND " +
-      "the click properly aligned, 3 repeated runs ALL landed SOFT (1.0, 0.7, 1.1 m/s) - matching " +
-      "the rebuild's own category. The STANDARD PIPELINE above now uses this same aligned click " +
-      "path (updated this pass) and a widened final checkpoint (21s -> 24s, timing margin only, " +
-      "not a physics constant) so neither side's own landing-time variance causes a spurious " +
-      "'still airborne' read: both now land SOFT, and the category MATCHES. " +
-      "<strong>The exact magnitude still differs</strong>: original 0.5-1.0 m/s (2 of 3 runs - " +
-      "one had an unreadable landing message) vs. rebuild's 0.23 m/s - roughly 2-4x softer in " +
-      "the rebuild, outside the OCR display-rounding tolerance, hence the FAIL above despite the " +
-      "matching category. An aligned, OCR-decoupled altitude/thrust/fuel time series (see " +
-      "docs/KIRO_NOTES.md) found this gap starts specifically when thrust engages (free-fall " +
-      "matches within ~0.6m beforehand) even though BOTH sides apply the identical thrust value " +
-      "at every matched sample - ruling out input handling/key-repeat. Two candidate mechanisms " +
-      "remain (a small mass/thrust-constant imprecision vs. a dt-measurement difference under " +
-      "Ruffle's AVM1 emulation, which free-fall's small constant acceleration never exercises) " +
-      "but could not be told apart within this investigation's time-box. Per this round's " +
-      "explicit instruction, this is <strong>documented as unresolved, not forced</strong> - the " +
-      "recovered constants in physics.js are direct transcriptions of the decompiled source, not " +
-      "approximations with a 'more correct' value waiting to be found, so narrowing this gap " +
-      "further without a confirmed mechanism would mean guessing a number to match the original " +
-      "rather than citing one - exactly what this project does not do."
+      "VERDICT: FAIL on the strict single-run speed check. The outcome category matches whenever the rebuild lands (both soft). " +
+      "This is the only scenario that uses thrust (a scripted 'suicide burn'), and it is the one that " +
+      "differs. Original: it lands softly, 0.5-1.1 m/s (0.5 and 1.0 from verify.mjs with one unreadable " +
+      "run; 1.0, 0.7 and 1.1 from a separate aligned series). Rebuild: 0.2-1.1 m/s in earlier runs " +
+      "(this report's run read 0.23), and in the most recent six runs it did NOT touch down within the " +
+      "24 s checkpoint - it hovers just above the ground and drifts up. <strong>We withdraw an earlier " +
+      "claim that this gap is a real physics difference.</strong> The scenario is built to arrive at the " +
+      "ground with almost no speed, so its outcome depends on exactly when the burn starts. A deterministic " +
+      "sweep of the rebuild's own physics (src/verify/sensitivity-sweep.mjs) varying ONLY the burn start " +
+      "shows: landing speed rises about 0.09 m/s per 10 ms of burn timing (0.79 m/s at 3.70 s, 1.27 at " +
+      "3.74 s, 1.91 at 3.82 s; slope 0.084-0.090 for tick sizes 35/40/45 ms); across burn starts of " +
+      "3.50-4.10 s, 17 of 61 never land and the rest land at 0.23-3.33 m/s, and the cut-off is near " +
+      "3.67 s. Our timing jitter is about 50 ms (see the noise-floor section), i.e. roughly 0.45 m/s of " +
+      "landing-speed uncertainty from timing alone - the same order as the gap that failed the check. " +
+      "So this measurement can NOT tell a real difference between the original and the rebuild from " +
+      "timing noise. The FAIL stands because the rule was fixed before measuring; the scenario and the " +
+      "verdict were deliberately not retuned to make it pass. Earlier statements that the divergence " +
+      "'starts when thrust engages at t=3800 ms' are also withdrawn: in the corrected, OCR-decoupled " +
+      "series the original and the rebuild agree within about 1 m (32 vs 31.86 m at 5 s, 27 vs 26.85 m " +
+      "at 6 s, 22 vs 22.12 m at 7 s)."
     );
   }
   return (
@@ -219,7 +211,7 @@ function threeWayAlignedSection() {
       <tr>
         <td><code>soft-landing</code></td>
         <td>0.5-1.1 m/s, <code>soft</code><br/><span style="color:#555;font-size:0.88em;">(<code>verify.mjs</code>: 0.5, 1.0 m/s + 1 unreadable; <code>three-way-aligned</code>: 1.0, 0.7, 1.1 m/s)</span></td>
-        <td>0.23 m/s (0.229 exact / 0.2 rounded), <code>softLanded</code></td>
+        <td>0.23 m/s in this run (0.229 exact); 0.2-1.1 m/s in earlier runs; no touchdown within 24 s in the latest six, <code>softLanded</code> when it lands</td>
         <td><em>Final landing speed &amp; category not measured in aligned run</em><br/><span style="color:#555;font-size:0.88em;">(aligned time-series logged alt/thrust/range/fuel only, reaching 0 m by t=12000ms with 782.8 kg fuel; unaligned 3-run baseline: 4.5-4.6 m/s, <code>hardLanded</code>)</span></td>
         <td>Category: ${twoLevelBadge('MATCH')}<br/>Magnitude: ${twoLevelBadge('DIVERGES')}<br/>Strict: ${statusBadge('FAIL')}</td>
       </tr>
@@ -404,10 +396,13 @@ export function generateReport() {
     (OCR was running synchronously inside the real-time scripted-event loop, so its own several-
     seconds-per-sample cost was bleeding into later samples' schedules - fixed by decoupling
     screenshot capture, which must stay real-time-accurate, from OCR, which does not need to).
-    With that fixed, the noise floor is small (well under 0.3m) everywhere except briefly during
-    the densest keypress activity, where it is still under 2m - smaller than the ~3-5m gaps this
-    investigation measured between the original and a rebuild during the sustained thrust phase,
-    so those gaps are reported as a real signal, not noise, in the section below.
+    With that fixed, the noise floor in ALTITUDE is small (well under 0.3m) everywhere except briefly
+    during the densest keypress activity, where it is still under 2m. <strong>That number is not the
+    relevant one for the soft-landing verdict.</strong> This scenario amplifies timing: about 0.09 m/s
+    of landing speed per 10 ms of burn timing (see the soft-landing note above), so ~50 ms of jitter
+    is ~0.45 m/s of landing speed - comparable to the gap between the original and the rebuild. An
+    earlier version of this paragraph concluded that the gaps seen during the thrust phase were
+    'a real signal, not noise'; that conclusion is withdrawn.
   </p>
 
   <h2 id="ai-only">Hand-built reference vs. AI-only rebuild</h2>
