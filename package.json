@@ -9,6 +9,7 @@
   "scripts": {
     "convert": "node bin/reanimator.mjs convert",
     "app": "node bin/reanimator-app.mjs",
+    "setup": "node src/setup/setup.mjs",
     "test": "vitest",
     "task-0.3": "node src/tasks/task-0.3.mjs"
   },

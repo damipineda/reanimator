@@ -33,3 +33,5 @@ eng.traineddata
 /work/
 # SWFs uploaded through the local app (npm run app), named by sha256.
 /uploads/
+# FFDec and other tools downloaded by npm run setup (src/setup/setup.mjs).
+/tools/
