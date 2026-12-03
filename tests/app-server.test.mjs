@@ -409,9 +409,39 @@ describe('conversion job: spawn, SSE relay, done summary, key scrubbing', () => 
       expect(done.event).toBe('done');
       expect(done.data.outcome).toBe('unknown');
       expect(done.data.failure.stage).toBe('app');
-      expect(done.data.urls).toEqual({ build: null, report: null });
+      expect(done.data.urls).toEqual({ build: null, report: null, scorm: null });
     } finally {
       await h.close();
     }
+  });
+});
+
+describe('GET /api/runs/<sha16>/scorm.zip', () => {
+  const SHA16_EXT = '0123456789abcdef';
+  beforeAll(() => {
+    const b = path.join(tmp, 'main', 'work', 'convert', SHA16_EXT, 'build');
+    fs.mkdirSync(b, { recursive: true });
+    fs.writeFileSync(path.join(b, 'index.html'), '<!doctype html><script>fetch("../outside.json")</script>');
+  });
+  it('returns a SCORM zip for a self-contained build, as a download, without CORS', async () => {
+    const r = await request(app.port, { path: `/api/runs/${SHA16}/scorm.zip` });
+    expect(r.status).toBe(200);
+    expect(r.headers['content-type']).toBe('application/zip');
+    expect(r.headers['content-disposition']).toContain(`reanimator-${SHA16}-scorm12.zip`);
+    expect(r.headers['access-control-allow-origin']).toBeUndefined();
+    expect(r.body.startsWith('PK')).toBe(true);
+    expect(r.body).toContain('imsmanifest.xml');
+  });
+  it('refuses with 409 when the build references files outside the package', async () => {
+    const r = await request(app.port, { path: `/api/runs/${SHA16_EXT}/scorm.zip` });
+    expect(r.status).toBe(409);
+    expect(r.json.message).toContain('outside the package');
+  });
+  it('404 for unknown or malformed run ids, 405 for POST', async () => {
+    expect((await request(app.port, { path: '/api/runs/ffffffffffffffff/scorm.zip' })).status).toBe(404);
+    expect((await request(app.port, { path: '/api/runs/../scorm.zip' })).status).toBe(404);
+    expect((await request(app.port, { path: '/api/runs/ABCDEF0123456789/scorm.zip' })).status).toBe(404);
+    const p = await request(app.port, { method: 'POST', path: `/api/runs/${SHA16}/scorm.zip`, headers: { Origin: originFor(app.port) } });
+    expect(p.status).toBe(405);
   });
 });

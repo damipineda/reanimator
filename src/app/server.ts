@@ -26,6 +26,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_MAX_SWF_BYTES, validateSwf, type SwfValidationCode } from '../pipeline/swf-validate.js';
 import type { RunRecord, StageName } from '../pipeline/types.js';
+import { buildScormPackage } from '../export/scorm.js';
 
 export const DEFAULT_APP_PORT = 8790;
 
@@ -266,6 +267,7 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
             urls: {
                 build: rec?.rewriter && has(path.join('build', 'index.html')) ? `/runs/${job.sha16}/build/index.html` : null,
                 report: rec && has('report.html') ? `/runs/${job.sha16}/report.html` : null,
+                scorm: rec?.rewriter && has(path.join('build', 'index.html')) ? `/api/runs/${job.sha16}/scorm.zip` : null,
             },
         };
     };
@@ -460,6 +462,26 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
         }
     };
 
+    // ---- GET /api/runs/<sha16>/scorm.zip: package the generated build (no pipeline logic) ----
+    const handleScorm = (res: http.ServerResponse, sha16: string) => {
+        const buildDir = path.join(repoRoot, 'work', 'convert', sha16, 'build');
+        if (!existsSync(path.join(buildDir, 'index.html'))) return sendError(res, 404, 'not-found', 'No generated build for this run.');
+        let pkg;
+        try { pkg = buildScormPackage({ buildDir, title: `Reanimator build ${sha16}` }); }
+        catch (e) { return sendError(res, 422, 'scorm', `Could not package this build: ${e instanceof Error ? e.message : String(e)}`); }
+        const leaving = pkg.issues.filter((i) => i.leavesPackage);
+        if (leaving.length) {
+            return sendError(res, 409, 'scorm-external', `The build references ${leaving.length} file(s) outside the package, so it would not run offline in an LMS: ${leaving.slice(0, 5).map((i) => `${i.file}:${i.line} ${i.ref}`).join('; ')}`);
+        }
+        res.writeHead(200, {
+            ...securityHeaders,
+            'Content-Type': 'application/zip',
+            'Content-Length': pkg.zip.length,
+            'Content-Disposition': `attachment; filename="reanimator-${sha16}-scorm12.zip"`,
+        });
+        res.end(pkg.zip);
+    };
+
     const servePage = (res: http.ServerResponse) => {
         res.writeHead(200, {
             ...securityHeaders,
@@ -491,6 +513,11 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
             if (rawPath === '/api/convert') {
                 if (req.method !== 'POST') return sendError(res, 405, 'method', 'Method not allowed.', { Allow: 'POST' });
                 return handleConvert(req, res);
+            }
+            const sm = /^\/api\/runs\/([0-9a-f]{16})\/scorm\.zip$/.exec(rawPath);
+            if (sm) {
+                if (req.method !== 'GET') return sendError(res, 405, 'method', 'Method not allowed.', { Allow: 'GET' });
+                return handleScorm(res, sm[1]);
             }
             const m = /^\/api\/jobs\/([0-9a-f-]{36})\/events$/.exec(rawPath);
             if (m) {
