@@ -33,8 +33,8 @@
 - [x] 2.2 Extractor wrapper around FFDec (Req 2)
 - [x] 2.3 Analyzer: prompt, schema validation, retry (Req 3)
 - [x] 2.4 Rewriter: prompt, headless load check, repair loop (Req 4)
-- [~] 2.5 End-to-end run on sample 1 from CLI: done ONLY against a local server replaying recorded
-      responses. NOT yet run against a real model.
+- [x] 2.5 End-to-end run on sample 1 from CLI: one real-model run (2026-12-03, nemotron-3-ultra free via
+      OpenRouter): completed, 1 repair, verdict FAIL (2/3 scenarios). See README.
 ## Phase 3: Verifier
 - [~] 3.1 Scenario format and runner. No seeded Math.random/Date injection (Lunar Lander does not use them).
 - [~] 3.2 Capture for original (Ruffle) and rebuild: numeric readouts via OCR (original) and debug state

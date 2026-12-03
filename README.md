@@ -62,9 +62,21 @@ $env:REANIMATOR_LLM_API_KEY  = "<your key>"          # or ANTHROPIC_API_KEY / OP
 # 2. run it
 npm run convert -- local-samples/lunar-lander.swf     # or: node bin/reanimator.mjs convert <file.swf>
 ```
-**Status:** end to end, this command has only been run against a local server that replays
-recorded responses (reported as "LOCAL TEST SERVER, not a real model"). It has not yet been
-run against a real model.
+**Status: one real-model run, on 2026-12-03,** with `nvidia/nemotron-3-ultra-550b-a55b:free` via
+OpenRouter, on `lunar-lander.swf`. It took 500 s and made 3 live calls (Analyzer, Rewriter, one
+repair), 38,954 tokens in and 26,397 out, at $0 on a free model.
+- **The first build did not load:** it imported `strings.json` as a JavaScript module. The
+  load check caught this, and one repair fixed it.
+- **Verdict FAIL:** free-fall and crash-tilt matched (12.7 m/s crash on both sides). Those two
+  scenarios use no thrust, so they only check gravity and crash classification. In
+  soft-landing the generated lander was still in flight at the last checkpoint, while the
+  original had landed. In that run only 1 of 3 original runs was readable by OCR, and it read
+  0 m/s, an implausible value.
+- The Rewriter recorded 16 assumptions for things the source did not give it, including
+  stage size, initial fuel, landing-spot positions and boulders.
+- One run, one model: model output is not deterministic, so another run can give different
+  code and a different verdict. Before that run, the command had only been tested against a
+  local server replaying recorded responses.
 
 Before any work, `convert` checks the input: anything without an FWS/CWS/ZWS signature, and
 ActionScript 3 movies (FileAttributes AS3 flag or DoABC tags), are rejected before any LLM
