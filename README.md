@@ -10,8 +10,10 @@ game, recovered geometry, and recovered/supplied strings are a CC BY 3.0 US
 derivative of PhET's Lunar Lander, with required attribution - see
 **[`NOTICE.md`](./NOTICE.md)** for exactly which files that covers.
 
-**Current scope (reduced, Nov 2026 submission):** one sample, end to end.
-No SCORM export, no second sample, in this pass.
+**Current scope (reduced, Dec 2026 submission):** one sample (not committed, see
+below). The tools are a CLI and a local app (`npm run app`, 127.0.0.1 only); the public
+demo page is static and never calls a model. SCORM 1.2 export and localization exist
+but were never tested in a real LMS or with a human translator. No second sample.
 
 ## Install
 ```
@@ -60,6 +62,14 @@ $env:REANIMATOR_LLM_API_KEY  = "<your key>"          # or ANTHROPIC_API_KEY / OP
 # 2. run it
 npm run convert -- local-samples/lunar-lander.swf     # or: node bin/reanimator.mjs convert <file.swf>
 ```
+**Status:** end to end, this command has only been run against a local server that replays
+recorded responses (reported as "LOCAL TEST SERVER, not a real model"). It has not yet been
+run against a real model.
+
+Before any work, `convert` checks the input: anything without an FWS/CWS/ZWS signature, and
+ActionScript 3 movies (FileAttributes AS3 flag or DoABC tags), are rejected before any LLM
+call. LZMA (ZWS) bodies can't be inspected, so they go through with a warning.
+
 Pipeline: FFDec extract -> Analyzer (LLM) -> Rewriter (LLM) -> headless load check in
 Chromium, with up to 2 LLM repair attempts (`--max-repairs N`) -> verifier -> HTML report.
 Each run writes `work/convert/<sha256-prefix>/` (extracted files, the generated `build/`,
@@ -80,14 +90,62 @@ Each run writes `work/convert/<sha256-prefix>/` (extracted files, the generated 
 - Exit code 0 = the pipeline ran to the end (this does **not** mean the output matches the
   original; read the report), 1 = it stopped at a stage, 2 = usage error.
 
+## Local app: `npm run app`
+```
+# same LLM env vars as above, in the same terminal
+npm run app                      # http://127.0.0.1:8790/  (port: REANIMATOR_APP_PORT)
+```
+A page to upload a `.swf`. It shows live progress per stage, then the generated build
+(sandboxed iframe), the report, model name, live/cached calls, tokens, repairs and failures,
+and a button that downloads the build as a SCORM 1.2 package. The server:
+- binds to 127.0.0.1 only;
+- rejects requests whose `Host` isn't 127.0.0.1/localhost on its port, and any non-GET whose
+  `Origin` isn't the app itself, so other pages open in your browser can't start a conversion
+  that spends your key;
+- validates the upload (signature, 20 MB limit, rejects ActionScript 3), saves it to the
+  gitignored `uploads/`, and runs the same `convert` CLI as a child process. It adds no
+  pipeline logic;
+- reads the key only from the environment and scrubs it from everything it relays.
+
+**Verification only works for `lunar-lander.swf`; other files are converted but NOT verified.**
+The page shows this as a permanent banner. One conversion runs at a time.
+
+## Export to SCORM 1.2: `reanimator export-scorm`
+```
+node bin/reanimator.mjs export-scorm <buildDir> --out lesson.zip [--title "Lunar Lander"]
+```
+Packages a build with `imsmanifest.xml` (it lists every file), a launch page and a small
+LMS API shim (LMSInitialize, `lesson_status = completed`, LMSCommit, LMSFinish; it also runs
+without an LMS). The zip is deterministic. It refuses (exit 1) if the build references files
+outside the package, because those would not load offline. The hand-built rebuild is refused
+for this reason: it loads `../strings.json`. The AI-only build packages cleanly.
+**Not verified:** no XSD validation and no real LMS (Moodle, SCORM Cloud). The tests check
+the manifest, the file list and the API call order against a fake API in Chromium.
+
+## Translate: `reanimator localize`
+```
+node bin/reanimator.mjs localize <buildDir> --strings-template es.json [--strings PATH]
+node bin/reanimator.mjs localize <buildDir> --translation es.json --out <dir> [--strings PATH]
+```
+Writes a template of the build's `strings.json`, then produces a copy of the build in which
+only the strings file differs. It rejects missing/extra keys, type changes and dropped
+placeholders. An identity translation gives a byte-identical build (property test). Text drawn
+in code or images is not in `strings.json` and can't be translated this way (e.g. the
+AI-only build's hard-coded "Boulder crash!"). For the hand-built rebuild, pass
+`--strings src/rewrite/reference/strings.json`.
+
 ## Run the tests
 ```
 npm test
 ```
-Runs the hand-built rebuild's 38 unit tests plus 3 property-based tests
-(`tests/`, using `fast-check`) - none of these need `local-samples/` or any
-network access. `vitest.config.mjs` excludes `work/` and `local-samples/`
-from test discovery on purpose.
+232 tests in 14 files: the hand-built rebuild's unit tests, property-based tests
+(`fast-check`: scenario round-trip, verdict monotonicity, fuel never negative, SCORM manifest
+lists exactly the packaged files, identity translation is byte-identical), the pipeline
+orchestrator, LLM provider/cache, SWF validation, the app server (Host/Origin, upload limits,
+path traversal, key scrubbing) and browser checks (Playwright Chromium). None need
+`local-samples/` or network access; one SWF-validation test runs only if
+`local-samples/lunar-lander.swf` is present. `vitest.config.mjs` excludes `work/` and
+`local-samples/` from test discovery on purpose.
 
 ## View the demo page (no API key, no live LLM call, no original SWF needed)
 The whole demo (`web/index.html`) is plain static files using only

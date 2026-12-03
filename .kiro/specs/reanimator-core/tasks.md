@@ -24,34 +24,40 @@
       product/legal call for the project owner, not something to tick off silently here.
 
 ## Phase 1: Foundation
-- [ ] 1.1 Project setup: TypeScript, Vitest, fast-check, Playwright, lint (all reqs)
-- [ ] 1.2 Contracts and JSON schemas in src/contracts/ (Req 2, 3, 5)
-- [ ] 1.3 LlmProvider interface, one provider, content-addressed cache (Req 1.4, 10)
-
+- [x] 1.1 Project setup: TypeScript, Vitest, fast-check, Playwright (no linter configured)
+- [x] 1.2 Contracts and JSON schemas in src/contracts/ (Req 2, 3, 5)
+- [x] 1.3 LlmProvider interface, two providers (anthropic, openai-compatible), content-addressed cache (Req 1.4, 10)
 ## Phase 2: Pipeline stages
-- [ ] 2.1 SWF validation and AS3 rejection (Req 1)
-- [ ] 2.2 Extractor wrapper around FFDec (Req 2)
-- [ ] 2.3 Analyzer: prompt, schema validation, retry (Req 3)
-- [ ] 2.4 Rewriter: prompt, headless load check, repair loop (Req 4)
-- [ ] 2.5 End-to-end run on sample 1 from CLI
-
+- [x] 2.1 SWF validation and AS3 rejection (Req 1): src/pipeline/swf-validate.ts, used by the CLI and the app.
+      ZWS (LZMA) cannot be inspected; the CLI lets it through with a warning, the app rejects it.
+- [x] 2.2 Extractor wrapper around FFDec (Req 2)
+- [x] 2.3 Analyzer: prompt, schema validation, retry (Req 3)
+- [x] 2.4 Rewriter: prompt, headless load check, repair loop (Req 4)
+- [~] 2.5 End-to-end run on sample 1 from CLI: done ONLY against a local server replaying recorded
+      responses. NOT yet run against a real model.
 ## Phase 3: Verifier
-- [ ] 3.1 Scenario format and runner with injected seeded Math.random/Date (Req 5)
-- [ ] 3.2 Frame capture for original (Ruffle) and rebuild
-- [ ] 3.3 Diffing, thresholds, determinism check, NON_COMPARABLE handling (Req 5.3)
-- [ ] 3.4 HTML report with side-by-side and diff overlay (Req 6)
-- [ ] 3.5 Property tests 1, 2, 3, 6 (design.md)
-- [ ] 3.6 Hook: re-run verifier when src/rewrite or src/prompts changes
-
+- [~] 3.1 Scenario format and runner. No seeded Math.random/Date injection (Lunar Lander does not use them).
+- [~] 3.2 Capture for original (Ruffle) and rebuild: numeric readouts via OCR (original) and debug state
+      (rebuild), NOT pixel frames.
+- [~] 3.3 Thresholds, determinism check (noise floor over repeated original runs), NON_COMPARABLE handling.
+      No pixel diffing.
+- [~] 3.4 HTML report with per-scenario metrics and verdict; no side-by-side frames or diff overlay.
+- [~] 3.5 Property tests: 2 (scenario round-trip) and 6 (verdict monotonicity) done, plus fuel-never-negative.
+      1 (harness determinism) and 3 (generated event sequences) NOT done.
+- [~] 3.6 Hook: re-runs the unit/property test suite (not the full verifier, which needs local-only assets)
+      on saves under src/rewrite/ or src/prompts/.
 ## Phase 4: Product features
-- [ ] 4.1 strings.json extraction and localization regeneration (Req 7)
-- [ ] 4.2 SCORM 1.2 export and property test 5 (Req 8)
-- [ ] 4.3 Web UI: upload, BehaviorSpec view, report, export (Req 1, 3, 6)
-- [ ] 4.4 Attribution display from SOURCES.md (Req 9.2)
-
+- [x] 4.1 Localization (Req 7): `reanimator localize`; identity translation byte-identical (property 4).
+      Text hard-coded in code/images is out of reach. Not tested with a human translator.
+- [x] 4.2 SCORM 1.2 export and property test 5 (Req 8): `reanimator export-scorm` and a button in the app.
+      NOT validated against the XSD or tested in a real LMS. The hand-built rebuild is refused
+      (it loads ../strings.json from outside the package).
+- [~] 4.3 Local web UI (`npm run app`, 127.0.0.1 only): upload, live stage progress, sandboxed build,
+      report, SCORM download. No in-app BehaviorSpec view or translation editor.
+- [x] 4.4 Attribution display (report + demo page)
 ## Phase 5: Showcase and submission
-- [ ] 5.1 Convert and verify 3 to 4 showcase samples; cache results for the public demo (Req 10)
-- [ ] 5.2 Deploy public demo; README with install steps; LICENSE visible in repo About
-- [ ] 5.3 docs/KIRO_NOTES.md: specs vs vibe coding, hooks, steering, PBT findings, MCP/agent notes
-- [ ] 5.4 Blog post and social post (bonus prizes); 3-minute YouTube video
-- [ ] 5.5 Submit on Devpost with category Resurrection; confirm /.kiro is committed and not in .gitignore
+- [ ] 5.1 3 to 4 showcase samples: only 1 (Lunar Lander), and it is local-only (license path unconfirmed).
+- [x] 5.2 Public static demo on GitHub Pages; README; LICENSE
+- [x] 5.3 docs/KIRO_NOTES.md
+- [ ] 5.4 Blog post and social post; 3-minute YouTube video
+- [ ] 5.5 Submit on Devpost; /.kiro is committed and not in .gitignore (checked)

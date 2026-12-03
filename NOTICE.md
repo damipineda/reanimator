@@ -15,7 +15,8 @@ the MIT License in `LICENSE` at the repo root. For completeness, that is
 every tracked file under:
 
 - `.github/`, `.kiro/`, `bin/`, `docs/`, `samples/`, `scenarios/`, `tests/`, `web/`
-- `src/cache/`, `src/contracts/`, `src/extract/`, `src/llm/`,
+- `src/app/`, `src/cache/`, `src/cli/`, `src/contracts/`, `src/export/`,
+  `src/extract/`, `src/llm/`, `src/localize/`, `src/pipeline/`,
   `src/prompts/`, `src/tasks/`, `src/verify/`
 - Root files: `.gitignore`, `.nojekyll`, `LICENSE`, `NOTICE.md`,
   `README.md`, `package.json`, `package-lock.json`, `tsconfig.json`,
