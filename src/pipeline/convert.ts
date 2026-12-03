@@ -47,7 +47,10 @@ export interface ConvertOptions {
     maxRepairs?: number;
     originalRuns?: number;
     cache?: boolean;
+    /** Optional observer for live progress (UI/CLI). Called on stage start and end; never affects the run. */
+    onProgress?: (e: ProgressEvent) => void;
 }
+export interface ProgressEvent { stage: StageName; status: 'start' | StageRecord['status']; detail?: string }
 
 export interface ConvertResult { run: RunRecord; runDir: string; reportPath: string; recordPath: string }
 
@@ -132,8 +135,12 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
     let current: StageName = 'extract';
     const order: StageName[] = ['extract', 'analyzer', 'rewriter', 'loadCheck', 'verify', 'report'];
 
-    const record = (name: StageName, status: StageRecord['status'], t0: number, detail: string) =>
+    const notify = (e: ProgressEvent) => { try { opts.onProgress?.(e); } catch { /* an observer must never break the run */ } };
+    const record = (name: StageName, status: StageRecord['status'], t0: number, detail: string) => {
         run.stages.push({ name, status, ms: Math.round(deps.nowMs() - t0), detail });
+        notify({ stage: name, status, detail });
+    };
+    const begin = (name: StageName) => { current = name; notify({ stage: name, status: 'start' }); };
     class StageFailure extends Error { constructor(public stage: StageName, reason: string) { super(reason); } }
     const ask = async (stage: string, req: LlmRequest) => {
         if (!llm) throw new StageFailure('analyzer', 'no LLM available');
@@ -142,6 +149,7 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
 
     try {
         // ---- 1. extract ------------------------------------------------------
+        begin('extract');
         let t0 = deps.nowMs();
         const ex = await deps.extract(opts.swfPath, extractDir);
         if (!ex.ok) { record('extract', 'failed', t0, ex.reason); throw new StageFailure('extract', ex.reason); }
@@ -149,7 +157,7 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
         record('extract', 'ok', t0, `${ex.data.files.length} files exported with FFDec`);
 
         // ---- 2. analyzer -----------------------------------------------------
-        current = 'analyzer';
+        begin('analyzer');
         t0 = deps.nowMs();
         try {
             const made = deps.makeLlm({ cache: opts.cache !== false });
@@ -180,7 +188,7 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
         record('analyzer', 'ok', t0, `${spec.rules.length} rules from ${sel.files.length} files (${sel.excluded.namespacedLibraryFiles} library files, ${sel.excluded.namespacedLibraryChars} chars, not sent)`);
 
         // ---- 3. rewriter -----------------------------------------------------
-        current = 'rewriter';
+        begin('rewriter');
         t0 = deps.nowMs();
         const specPrompt = `BehaviorSpec JSON:\n${JSON.stringify(spec, null, 2)}`;
         let rr = await ask('rewriter', { system: rewriterMd, prompt: specPrompt });
@@ -204,7 +212,7 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
         record('rewriter', 'ok', t0, `${run.rewriter.files.length} files, ${assumptions.length} assumptions recorded`);
 
         // ---- 4. headless load check + repair loop ----------------------------
-        current = 'loadCheck';
+        begin('loadCheck');
         t0 = deps.nowMs();
         run.loadCheck = { attempts: [], finalOk: false };
         for (let attempt = 1; attempt <= 1 + maxRepairs; attempt++) {
@@ -228,7 +236,7 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
             run.loadCheck.finalOk ? `loaded cleanly${used ? ` after ${used} repair attempt(s)` : ' on the first attempt'}` : `still failing after ${used} repair attempt(s)`);
 
         // ---- 5. verifier -----------------------------------------------------
-        current = 'verify';
+        begin('verify');
         t0 = deps.nowMs();
         const scenariosDir = path.resolve(opts.scenariosDir ?? path.join('scenarios', path.basename(opts.swfPath, path.extname(opts.swfPath))));
         let skip: string | null = null;
@@ -252,7 +260,7 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
 
     // stages that never ran are shown as skipped, never silently absent
     for (const n of order.filter((x) => x !== 'report')) {
-        if (!run.stages.some((s) => s.name === n)) run.stages.push({ name: n, status: 'skipped', ms: 0, detail: `not run: the "${run.failure?.stage}" stage failed first` });
+        if (!run.stages.some((s) => s.name === n)) { const detail = `not run: the "${run.failure?.stage}" stage failed first`; run.stages.push({ name: n, status: 'skipped', ms: 0, detail }); notify({ stage: n, status: 'skipped', detail }); }
     }
     run.stages.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
 
@@ -268,6 +276,7 @@ export async function convert(opts: ConvertOptions, deps: ConvertDeps): Promise<
     const reportPath = path.join(runDir, 'report.html');
     await writeFile(recordPath, JSON.stringify(run, null, 2), 'utf-8');
     await writeFile(reportPath, deps.renderReport(run, { attributionPhet }), 'utf-8');
+    notify({ stage: 'report', status: 'ok', detail: reportPath });
     void t0r;
     return { run, runDir, reportPath, recordPath };
 }

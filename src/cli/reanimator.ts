@@ -1,6 +1,6 @@
 // reanimator CLI. Usage:
 //   reanimator convert <file.swf> [--out DIR] [--scenarios DIR] [--no-verify]
-//                      [--max-repairs N] [--original-runs N] [--no-cache]
+//                      [--max-repairs N] [--original-runs N] [--no-cache] [--progress-jsonl]
 // LLM configuration comes ONLY from environment variables (see src/llm/providers.ts).
 // Exit code: 0 = pipeline completed, 1 = pipeline stopped at a stage, 2 = usage error.
 import { convert } from '../pipeline/convert.js';
@@ -15,6 +15,7 @@ Options:
   --max-repairs N     repair attempts after a failed headless load (default 2)
   --original-runs N   times the original is run per scenario (default 3)
   --no-cache          ignore the local LLM cache (calls cost money again)
+  --progress-jsonl    also print one '@@progress {json}' line per stage start/end (for the local app)
 
 Environment (never commit keys):
   REANIMATOR_LLM_PROVIDER   anthropic | openai-compatible
@@ -41,6 +42,7 @@ async function main(argv: string[]): Promise<number> {
         else if (a === '--scenarios') opts.scenariosDir = rest[++i];
         else if (a === '--no-verify') opts.verify = false;
         else if (a === '--no-cache') opts.cache = false;
+        else if (a === '--progress-jsonl') opts.onProgress = (e) => process.stdout.write(`@@progress ${JSON.stringify(e)}\n`);
         else if (a === '--max-repairs') opts.maxRepairs = intFlag(rest[++i], a);
         else if (a === '--original-runs') opts.originalRuns = intFlag(rest[++i], a);
         else if (a.startsWith('--')) { console.error(`unknown option ${a}\n\n${USAGE}`); return 2; }
