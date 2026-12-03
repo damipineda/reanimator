@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "file": "PlaceObject2-ClipActions-CS6.swf",
+    "sha256": "2e94c1fe1f2e43ab79362990aee0fa843a5c6d270432dc5df73c750589c1dc1a",
+    "bytes": 163
+  },
+  "startedAt": "2026-12-03T15:23:52.028Z",
+  "finishedAt": "2026-12-03T15:26:19.269Z",
+  "wallSeconds": 147.2,
+  "config": {
+    "provider": "openai-compatible",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "baseUrlHost": "openrouter.ai",
+    "providerKind": "live-api",
+    "promptHashes": {
+      "analyzer.md": "1199f5a2ee283ea0efb671bfca3ef4275100aa648686493427e21826e58ee0a5",
+      "rewriter.md": "9111b40fb3d26d5ceabbd8431e8f09c701e30229223305d72b03d2d3dd54dec0",
+      "repair.md": "a08e8ca35bac8ce143da197ceab499220f3294dc21782db564bba4b8904e1d3e"
+    },
+    "maxRepairAttempts": 2
+  },
+  "stages": [
+    {
+      "name": "extract",
+      "status": "ok",
+      "ms": 2415,
+      "detail": "3 files exported with FFDec"
+    },
+    {
+      "name": "analyzer",
+      "status": "ok",
+      "ms": 26569,
+      "detail": "3 rules from 3 files (0 library files, 0 chars, not sent)"
+    },
+    {
+      "name": "rewriter",
+      "status": "ok",
+      "ms": 72682,
+      "detail": "7 files, 5 assumptions recorded"
+    },
+    {
+      "name": "loadCheck",
+      "status": "ok",
+      "ms": 45572,
+      "detail": "loaded cleanly after 1 repair attempt(s)"
+    },
+    {
+      "name": "verify",
+      "status": "skipped",
+      "ms": 0,
+      "detail": "no scenarios found at scenarios\\PlaceObject2-ClipActions-CS6"
+    },
+    {
+      "name": "report",
+      "status": "ok",
+      "ms": 0,
+      "detail": "rendered from this record after it was sealed (its own time is not included)"
+    }
+  ],
+  "llm": {
+    "calls": [
+      {
+        "stage": "analyzer",
+        "key": "604a83a58a11c76acb62803076e76a7b945e2fe1dc25c59704b9e0b85e30e5f5",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 1148,
+        "outputTokens": 1017,
+        "ms": 26538,
+        "createdAt": "2026-12-03T15:24:21.010Z"
+      },
+      {
+        "stage": "rewriter",
+        "key": "05663e851c1e659f6f1e48a86b4f9e7e93c74c4970c9287e1f16f33209239428",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 1718,
+        "outputTokens": 2897,
+        "ms": 72663,
+        "createdAt": "2026-12-03T15:25:33.675Z"
+      },
+      {
+        "stage": "repair-1",
+        "key": "a5f801835e9e7f01ad543a114fc070b63b6b468ce552ed038eef009222bde3f2",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 4459,
+        "outputTokens": 1860,
+        "ms": 40653,
+        "createdAt": "2026-12-03T15:26:17.018Z"
+      }
+    ],
+    "totals": {
+      "liveCalls": 3,
+      "cachedCalls": 0,
+      "liveInputTokens": 7325,
+      "liveOutputTokens": 5774,
+      "savedInputTokens": 0,
+      "savedOutputTokens": 0,
+      "estimatedCostUsd": null,
+      "priceConfigured": false
+    }
+  },
+  "analyzer": {
+    "inputFiles": [
+      "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as",
+      "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as",
+      "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as"
+    ],
+    "inputChars": 113,
+    "spec": {
+      "title": "Simple Event Tracing Clip",
+      "inputs": [
+        {
+          "name": "keyPress_c",
+          "kind": "key",
+          "description": "Pressing the 'c' key triggers a trace output."
+        },
+        {
+          "name": "mousePressRelease",
+          "kind": "mouseClick",
+          "description": "Mouse press or release on the clip instance triggers a trace output."
+        },
+        {
+          "name": "enterFrame",
+          "kind": "mouseMove",
+          "description": "Every frame tick (enterFrame) triggers a trace output."
+        }
+      ],
+      "state": [],
+      "rules": [
+        {
+          "description": "When the 'c' key is pressed, the string \"B\" is written to the trace output.",
+          "citation": "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as:1-3"
+        },
+        {
+          "description": "When the mouse is pressed or released over the clip instance, the string \"A\" is written to the trace output.",
+          "citation": "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as:1-3"
+        },
+        {
+          "description": "On every frame (enterFrame event), the string \"C\" is written to the trace output.",
+          "citation": "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as:1-3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "traceOutput",
+          "description": "Debug trace console output showing single-letter strings \"A\", \"B\", or \"C\" depending on the triggering event."
+        }
+      ],
+      "notes": [
+        "Only three clip action scripts were provided; no main timeline code, class files, or symbol definitions were included.",
+        "No library files, images, sounds, fonts, symbol geometry, placement data, or text resources were provided.",
+        "The clip instance (PlaceObject2_2_1) placement, dimensions, and visual appearance are unknown.",
+        "The trace outputs appear to be diagnostic/test code rather than user-facing UI.",
+        "No persistent state variables or game logic are present in the provided files."
+      ],
+      "literalStrings": [
+        {
+          "name": "trace_B",
+          "value": "B",
+          "citation": "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as:2"
+        },
+        {
+          "name": "trace_A",
+          "value": "A",
+          "citation": "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as:2"
+        },
+        {
+          "name": "trace_C",
+          "value": "C",
+          "citation": "frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as:2"
+        }
+      ],
+      "assumptions": []
+    }
+  },
+  "rewriter": {
+    "files": [
+      {
+        "path": "index.html",
+        "bytes": 386
+      },
+      {
+        "path": "logic.js",
+        "bytes": 1469
+      },
+      {
+        "path": "main.js",
+        "bytes": 1735
+      },
+      {
+        "path": "now.js",
+        "bytes": 296
+      },
+      {
+        "path": "renderer.js",
+        "bytes": 1740
+      },
+      {
+        "path": "state.js",
+        "bytes": 231
+      },
+      {
+        "path": "strings.js",
+        "bytes": 411
+      },
+      {
+        "path": "strings.json",
+        "bytes": 192
+      }
+    ],
+    "assumptions": [
+      {
+        "description": "Clip instance visual representation (size, position, appearance) since the BehaviorSpec notes it is unknown.",
+        "choiceMade": "Created a 120x80px blue rectangle centered in a 300px tall dashed area with label text.",
+        "citation": "BehaviorSpec.notes[2]: 'The clip instance (PlaceObject2_2_1) placement, dimensions, and visual appearance are unknown.'"
+      },
+      {
+        "description": "Mouse event target scope - whether press/release events apply to the clip instance only or the whole stage.",
+        "choiceMade": "Attached mousedown/mouseup listeners only to the clip rectangle element, not the whole document.",
+        "citation": "BehaviorSpec.inputs[1]: 'Mouse press or release on the clip instance triggers a trace output.'"
+      },
+      {
+        "description": "enterFrame tick rate - Flash default is 12fps but modern browsers use requestAnimationFrame (~60fps).",
+        "choiceMade": "Implemented enterFrame loop using requestAnimationFrame (fires ~60fps) rather than throttling to 12fps.",
+        "citation": "BehaviorSpec.inputs[2]: 'Every frame tick (enterFrame) triggers a trace output.'"
+      },
+      {
+        "description": "Key press 'c' listener scope - whether it requires clip focus or is global.",
+        "choiceMade": "Added global window keydown listener for 'c'/'C' key.",
+        "citation": "BehaviorSpec.inputs[0]: 'Pressing the 'c' key triggers a trace output.'"
+      },
+      {
+        "description": "Trace output destination - original Flash trace() writes to debug console; no UI specified.",
+        "choiceMade": "Implemented an on-screen trace log showing space-separated letters (A/B/C) with newest at bottom.",
+        "citation": "BehaviorSpec.outputs[0]: 'Debug trace console output showing single-letter strings...'"
+      },
+      {
+        "description": "Import assertion syntax (assert { type: 'json' }) not supported in target browser environment.",
+        "choiceMade": "Converted strings.json to strings.js ES module with named exports to avoid import assertions.",
+        "citation": "Load check error: 'SyntaxError: Unexpected identifier assert'"
+      }
+    ],
+    "buildDir": "work\\convert-swfrs\\2e94c1fe1f2e43ab\\build"
+  },
+  "loadCheck": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": false,
+        "errors": [
+          "pageerror: SyntaxError: Unexpected identifier 'assert'",
+          "blank page: no visible text and no <canvas> (or visible svg/img/video) after load"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "finalOk": true
+  },
+  "verification": {
+    "status": "SKIPPED",
+    "reason": "no scenarios found at scenarios\\PlaceObject2-ClipActions-CS6",
+    "scenarios": []
+  },
+  "distance": {
+    "headline": "No comparison with the original was made (no scenarios found at scenarios\\PlaceObject2-ClipActions-CS6). The build loads, but its behavior is unverified; this report makes no claim that it matches the original.",
+    "facts": [
+      "Analyzer produced a BehaviorSpec with 3 rules, 3 literal strings, 0 assumptions and 5 open notes from 3 source files.",
+      "Rewriter produced 8 files and recorded 6 assumptions.",
+      "The build loaded in a headless browser without errors (after 1 repair attempt(s))."
+    ],
+    "notMeasured": [
+      "Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).",
+      "Audio: sound effects are not compared.",
+      "Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).",
+      "Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.",
+      "The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec."
+    ]
+  },
+  "honestyNotes": [
+    "Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.",
+    "The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.",
+    "A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.",
+    "Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as \"in flight\" or unobservable."
+  ],
+  "outcome": "completed",
+  "failure": null
+}

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "file": "DoAction-CS6.swf",
+    "sha256": "d2ae8f727248ba16008f8720d24a74849c9ce59189a1788f4002783d03b0b14c",
+    "bytes": 51
+  },
+  "startedAt": "2026-12-03T15:22:20.260Z",
+  "finishedAt": "2026-12-03T15:23:51.844Z",
+  "wallSeconds": 91.6,
+  "config": {
+    "provider": "openai-compatible",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "baseUrlHost": "openrouter.ai",
+    "providerKind": "live-api",
+    "promptHashes": {
+      "analyzer.md": "1199f5a2ee283ea0efb671bfca3ef4275100aa648686493427e21826e58ee0a5",
+      "rewriter.md": "9111b40fb3d26d5ceabbd8431e8f09c701e30229223305d72b03d2d3dd54dec0",
+      "repair.md": "a08e8ca35bac8ce143da197ceab499220f3294dc21782db564bba4b8904e1d3e"
+    },
+    "maxRepairAttempts": 2
+  },
+  "stages": [
+    {
+      "name": "extract",
+      "status": "ok",
+      "ms": 2465,
+      "detail": "1 files exported with FFDec"
+    },
+    {
+      "name": "analyzer",
+      "status": "ok",
+      "ms": 22494,
+      "detail": "1 rules from 1 files (0 library files, 0 chars, not sent)"
+    },
+    {
+      "name": "rewriter",
+      "status": "ok",
+      "ms": 38842,
+      "detail": "5 files, 4 assumptions recorded"
+    },
+    {
+      "name": "loadCheck",
+      "status": "ok",
+      "ms": 27779,
+      "detail": "loaded cleanly after 1 repair attempt(s)"
+    },
+    {
+      "name": "verify",
+      "status": "skipped",
+      "ms": 0,
+      "detail": "no scenarios found at scenarios\\DoAction-CS6"
+    },
+    {
+      "name": "report",
+      "status": "ok",
+      "ms": 0,
+      "detail": "rendered from this record after it was sealed (its own time is not included)"
+    }
+  ],
+  "llm": {
+    "calls": [
+      {
+        "stage": "analyzer",
+        "key": "e1d55d8815a982fc1a4d30c71ff93d3a5b378a2eb11f022ef36d703391f3be23",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 1034,
+        "outputTokens": 487,
+        "ms": 22485,
+        "createdAt": "2026-12-03T15:22:45.217Z"
+      },
+      {
+        "stage": "rewriter",
+        "key": "4be395ee093ec33ff2d7a2086c973033b19caec8dabe7a664aefc8fac35ede92",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 1280,
+        "outputTokens": 1643,
+        "ms": 38814,
+        "createdAt": "2026-12-03T15:23:24.034Z"
+      },
+      {
+        "stage": "repair-1",
+        "key": "5025c93148811198efadcb30478a00ccc89091a35254e2e954060f9774701735",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 2617,
+        "outputTokens": 942,
+        "ms": 22713,
+        "createdAt": "2026-12-03T15:23:49.562Z"
+      }
+    ],
+    "totals": {
+      "liveCalls": 3,
+      "cachedCalls": 0,
+      "liveInputTokens": 4931,
+      "liveOutputTokens": 3072,
+      "savedInputTokens": 0,
+      "savedOutputTokens": 0,
+      "estimatedCostUsd": null,
+      "priceConfigured": false
+    }
+  },
+  "analyzer": {
+    "inputFiles": [
+      "frame_1/DoAction.as"
+    ],
+    "inputChars": 19,
+    "spec": {
+      "title": "Minimal Test Frame Action",
+      "inputs": [],
+      "state": [],
+      "rules": [
+        {
+          "description": "On frame 1, execute a trace statement that outputs the literal string \"Testing!\" to the debug console.",
+          "citation": "frame_1/DoAction.as:1-1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "debugTrace",
+          "description": "Outputs \"Testing!\" to the Flash debug console (trace output)."
+        }
+      ],
+      "notes": [
+        "Only a single frame action (DoAction) was provided. No library files, images, sounds, fonts, symbol geometry/placement data, or movie text resources were included. This appears to be a minimal test/debug fragment, not a complete simulation. No interactive behavior, physics, UI, or game logic is present in the provided source."
+      ],
+      "literalStrings": [
+        {
+          "name": "trace argument",
+          "value": "Testing!",
+          "citation": "frame_1/DoAction.as:1"
+        }
+      ],
+      "assumptions": []
+    }
+  },
+  "rewriter": {
+    "files": [
+      {
+        "path": "index.html",
+        "bytes": 358
+      },
+      {
+        "path": "main.js",
+        "bytes": 917
+      },
+      {
+        "path": "now.js",
+        "bytes": 249
+      },
+      {
+        "path": "sim.js",
+        "bytes": 709
+      },
+      {
+        "path": "strings.json",
+        "bytes": 33
+      }
+    ],
+    "assumptions": [
+      {
+        "description": "Mapping of Flash 'frame 1' to HTML5 execution timing",
+        "choiceMade": "Treated 'On frame 1' as 'run once on page load/initialization' since no ongoing frame loop or timeline is described in the BehaviorSpec.",
+        "citation": "BehaviorSpec.rules[0].description"
+      },
+      {
+        "description": "Trace output destination",
+        "choiceMade": "Mapped Flash debug console trace to browser console.log() since there is no Flash debug console in the target environment.",
+        "citation": "BehaviorSpec.outputs[0].description"
+      },
+      {
+        "description": "Absence of visual rendering",
+        "choiceMade": "No canvas or visual output implemented because the BehaviorSpec describes no visual elements, symbol geometry, or rendering rules.",
+        "citation": "BehaviorSpec.notes[0]"
+      },
+      {
+        "description": "Simulation lifecycle",
+        "choiceMade": "The simulation runs the frame 1 action once and terminates; no update loop or further frames are implemented because the BehaviorSpec only describes a single frame action.",
+        "citation": "BehaviorSpec.rules[0], BehaviorSpec.notes[0]"
+      },
+      {
+        "description": "JSON module import method",
+        "choiceMade": "Used fetch() + response.json() instead of static import with import assertions, because import assertions ('assert { type: \"json\" }') are not universally supported in all target browsers/headless environments.",
+        "citation": "Error: SyntaxError: Unexpected identifier 'assert'"
+      }
+    ],
+    "buildDir": "work\\convert-swfrs\\d2ae8f727248ba16\\build"
+  },
+  "loadCheck": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": false,
+        "errors": [
+          "pageerror: SyntaxError: Unexpected identifier 'assert'"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "finalOk": true
+  },
+  "verification": {
+    "status": "SKIPPED",
+    "reason": "no scenarios found at scenarios\\DoAction-CS6",
+    "scenarios": []
+  },
+  "distance": {
+    "headline": "No comparison with the original was made (no scenarios found at scenarios\\DoAction-CS6). The build loads, but its behavior is unverified; this report makes no claim that it matches the original.",
+    "facts": [
+      "Analyzer produced a BehaviorSpec with 1 rules, 1 literal strings, 0 assumptions and 1 open notes from 1 source files.",
+      "Rewriter produced 5 files and recorded 5 assumptions.",
+      "The build loaded in a headless browser without errors (after 1 repair attempt(s))."
+    ],
+    "notMeasured": [
+      "Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).",
+      "Audio: sound effects are not compared.",
+      "Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).",
+      "Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.",
+      "The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec."
+    ]
+  },
+  "honestyNotes": [
+    "Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.",
+    "The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.",
+    "A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.",
+    "Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as \"in flight\" or unobservable."
+  ],
+  "outcome": "completed",
+  "failure": null
+}

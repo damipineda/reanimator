@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swf-rs test: PlaceObject2-ClipActions-CS6.swf - Reanimator</title><style>
+body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 24px auto; padding: 0 16px; color: #1a1a1a; line-height: 1.5; }
+h1 { font-size: 1.6em; margin: 0 0 6px; } h2 { font-size: 1.2em; margin: 26px 0 8px; }
+code, pre { background: #f0f0f0; border-radius: 3px; } code { padding: 1px 5px; } pre { padding: 10px; overflow-x: auto; font-size: 0.9em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92em; margin: 6px 0 12px; display: block; overflow-x: auto; }
+code { overflow-wrap: anywhere; } iframe { max-width: 100%; }
+th, td { border: 1px solid #ddd; padding: 5px 8px; text-align: left; vertical-align: top; } th { background: #f4f4f4; }
+.banner { padding: 10px 14px; border-radius: 4px; margin: 12px 0; border-left: 6px solid #999; background: #f7f7f7; }
+.banner.bad { border-left-color: #b31d1d; background: #fdf1f1; } .banner.warn { border-left-color: #b26b00; background: #fff6e8; }
+.banner.ok { border-left-color: #1a7f37; background: #eef8f0; }
+.PASS { color: #1a7f37; font-weight: 600; } .FAIL, .failed { color: #b31d1d; font-weight: 600; } .SKIPPED, .skipped { color: #777; }
+iframe.game { width: 100%; height: 640px; border: 1px solid #ccc; border-radius: 4px; background: #000; }
+iframe.small { height: 520px; background: #fff; }
+.muted { color: #555; font-size: 0.9em; } nav { margin-bottom: 14px; font-size: 0.95em; }
+details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
+</style></head>
+<body>
+<nav><a href="../index.html">All real-model conversions</a> | <a href="../../index.html">Main demo</a></nav>
+<h1>swf-rs test: PlaceObject2-ClipActions-CS6.swf</h1>
+<p>Converted by <code>reanimator convert</code> with a real model:
+ <code>nvidia/nemotron-3-ultra-550b-a55b:free</code> via <code>openrouter.ai</code> (live-api), on 2026-12-03.
+ Input <code>PlaceObject2-ClipActions-CS6.swf</code>, 163 bytes, SHA-256 <code>2e94c1fe1f2e43ab...</code>.</p>
+<div class="banner warn"><strong>Converted, NOT verified.</strong> There are no scripted scenarios for this file, so nothing compares it with the original automatically. What is listed under "Checked by hand" was observed by a person in a browser.</div>
+<ul>
+<li><strong>Time:</strong> 147.2 s end to end.</li>
+<li><strong>Model calls:</strong> 3 live, 0 cached; 7,325 tokens in, 5,774 out. Cost: $0 (free model; no price configured).</li>
+<li><strong>Repairs:</strong> 1 (the first build did not load).</li>
+<li><strong>Output:</strong> 8 files, 6 assumptions recorded by the Rewriter.</li>
+</ul>
+<h2>The generated build</h2>
+
+<p class="muted">Model-written code, shown exactly as generated. Click inside the frame first so it receives key presses. <a href="build/index.html" target="_blank" rel="noopener">Open in a new tab</a>.</p>
+<iframe class="game small" src="build/index.html" title="Generated build: swf-rs test: PlaceObject2-ClipActions-CS6.swf"></iframe>
+<h2>Checked by hand</h2><ul><li>Opened in Chromium: &quot;C&quot; is appended on every frame (onClipEvent(enterFrame)), and pressing the &quot;c&quot; key appends &quot;B&quot; (on(keyPress &quot;c&quot;)).</li><li>One mouse click on the blue clip appended &quot;A&quot; twice, once on press and once on release, because the handler is on(release, press). That is what the source asks for; it was not compared against the original in a Flash player.</li><li>The first repair replaced strings.json with a strings.js module, so this build cannot be translated with `reanimator localize`.</li></ul>
+
+<h2>Pipeline stages</h2>
+<table><tr><th>Stage</th><th>Status</th><th>Time</th><th>Detail</th></tr><tr><td>extract</td><td class="ok">ok</td><td>2.4 s</td><td>3 files exported with FFDec</td></tr><tr><td>analyzer</td><td class="ok">ok</td><td>26.6 s</td><td>3 rules from 3 files (0 library files, 0 chars, not sent)</td></tr><tr><td>rewriter</td><td class="ok">ok</td><td>72.7 s</td><td>7 files, 5 assumptions recorded</td></tr><tr><td>loadCheck</td><td class="ok">ok</td><td>45.6 s</td><td>loaded cleanly after 1 repair attempt(s)</td></tr><tr><td>verify</td><td class="skipped">skipped</td><td>0.0 s</td><td>no scenarios found at scenarios\PlaceObject2-ClipActions-CS6</td></tr><tr><td>report</td><td class="ok">ok</td><td>0.0 s</td><td>rendered from this record after it was sealed (its own time is not included)</td></tr></table>
+<h2>Model calls</h2>
+<table><tr><th>Call</th><th>Live/cached</th><th>Tokens in</th><th>Tokens out</th><th>Time</th></tr><tr><td>analyzer</td><td>live</td><td>1,148</td><td>1,017</td><td>26.5 s</td></tr><tr><td>rewriter</td><td>live</td><td>1,718</td><td>2,897</td><td>72.7 s</td></tr><tr><td>repair-1</td><td>live</td><td>4,459</td><td>1,860</td><td>40.7 s</td></tr></table>
+<h2>Headless load check</h2>
+<table><tr><th>Attempt</th><th>Result</th><th>Errors</th></tr><tr><td>first build</td><td class="FAIL">failed</td><td><code>pageerror: SyntaxError: Unexpected identifier &#39;assert&#39;</code><br><code>blank page: no visible text and no &lt;canvas&gt; (or visible svg/img/video) after load</code></td></tr><tr><td>after repair 1</td><td class="PASS">loaded</td><td>-</td></tr></table>
+<h2>What was measured, and what was not</h2>
+<ul><li>Analyzer produced a BehaviorSpec with 3 rules, 3 literal strings, 0 assumptions and 5 open notes from 3 source files.</li><li>Rewriter produced 8 files and recorded 6 assumptions.</li><li>The build loaded in a headless browser without errors (after 1 repair attempt(s)).</li></ul>
+<details><summary>Not measured (5)</summary><ul><li>Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).</li><li>Audio: sound effects are not compared.</li><li>Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).</li><li>Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.</li><li>The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec.</li></ul></details>
+<details><summary>Honesty notes (4)</summary><ul><li>Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.</li><li>The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.</li><li>A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.</li><li>Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as &quot;in flight&quot; or unobservable.</li></ul></details>
+<h2>Original ActionScript (extracted with FFDec)</h2>
+<p class="muted"><code>scripts/scripts/frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as</code></p><pre>on(keyPress &quot;c&quot;){
+   trace(&quot;B&quot;);
+}
+</pre><p class="muted"><code>scripts/scripts/frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as</code></p><pre>on(release,press){
+   trace(&quot;A&quot;);
+}
+</pre><p class="muted"><code>scripts/scripts/frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as</code></p><pre>onClipEvent(enterFrame){
+   trace(&quot;C&quot;);
+}
+</pre>
+<h2>What the model understood</h2>
+<details><summary>BehaviorSpec rules written by the Analyzer (3)</summary><ul><li>When the &#39;c&#39; key is pressed, the string &quot;B&quot; is written to the trace output. <span class="muted">(frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as:1-3)</span></li><li>When the mouse is pressed or released over the clip instance, the string &quot;A&quot; is written to the trace output. <span class="muted">(frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as:1-3)</span></li><li>On every frame (enterFrame event), the string &quot;C&quot; is written to the trace output. <span class="muted">(frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as:1-3)</span></li></ul></details>
+<details><summary>Analyzer notes: open questions it could not resolve (5)</summary><ul><li>Only three clip action scripts were provided; no main timeline code, class files, or symbol definitions were included.</li><li>No library files, images, sounds, fonts, symbol geometry, placement data, or text resources were provided.</li><li>The clip instance (PlaceObject2_2_1) placement, dimensions, and visual appearance are unknown.</li><li>The trace outputs appear to be diagnostic/test code rather than user-facing UI.</li><li>No persistent state variables or game logic are present in the provided files.</li></ul></details>
+<details open><summary>Assumptions the Rewriter made to fill gaps (6)</summary>
+<table><tr><th>Gap</th><th>Choice made</th><th>Reason given</th></tr><tr><td>Clip instance visual representation (size, position, appearance) since the BehaviorSpec notes it is unknown.</td><td>Created a 120x80px blue rectangle centered in a 300px tall dashed area with label text.</td><td class="muted">BehaviorSpec.notes[2]: &#39;The clip instance (PlaceObject2_2_1) placement, dimensions, and visual appearance are unknown.&#39;</td></tr><tr><td>Mouse event target scope - whether press/release events apply to the clip instance only or the whole stage.</td><td>Attached mousedown/mouseup listeners only to the clip rectangle element, not the whole document.</td><td class="muted">BehaviorSpec.inputs[1]: &#39;Mouse press or release on the clip instance triggers a trace output.&#39;</td></tr><tr><td>enterFrame tick rate - Flash default is 12fps but modern browsers use requestAnimationFrame (~60fps).</td><td>Implemented enterFrame loop using requestAnimationFrame (fires ~60fps) rather than throttling to 12fps.</td><td class="muted">BehaviorSpec.inputs[2]: &#39;Every frame tick (enterFrame) triggers a trace output.&#39;</td></tr><tr><td>Key press &#39;c&#39; listener scope - whether it requires clip focus or is global.</td><td>Added global window keydown listener for &#39;c&#39;/&#39;C&#39; key.</td><td class="muted">BehaviorSpec.inputs[0]: &#39;Pressing the &#39;c&#39; key triggers a trace output.&#39;</td></tr><tr><td>Trace output destination - original Flash trace() writes to debug console; no UI specified.</td><td>Implemented an on-screen trace log showing space-separated letters (A/B/C) with newest at bottom.</td><td class="muted">BehaviorSpec.outputs[0]: &#39;Debug trace console output showing single-letter strings...&#39;</td></tr><tr><td>Import assertion syntax (assert { type: &#39;json&#39; }) not supported in target browser environment.</td><td>Converted strings.json to strings.js ES module with named exports to avoid import assertions.</td><td class="muted">Load check error: &#39;SyntaxError: Unexpected identifier assert&#39;</td></tr></table></details>
+<h2>Raw files</h2>
+<ul><li><a href="report.html">Pipeline report (report.html)</a></li><li><a href="run-record.json">Run record (run-record.json)</a></li></ul>
+<p class="muted"><strong>Attribution.</strong> The input is a test file from
+ <a href="https://github.com/Herschel/swf-rs/tree/1f85a779acc001ade1faad72b45e3fbe6e97a3ca/tests/swfs">swf-rs</a> (MIT/Apache-2.0). The extracted ActionScript shown above is copied from it under the MIT license
+ (<a href="source/LICENSE-MIT.txt">license text</a>). The .swf itself is not included in this repository.</p>
+
+</body></html>

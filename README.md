@@ -178,6 +178,11 @@ read from files already committed in this repo - it does not touch
 `local-samples/`, call any LLM, or embed any screenshot/render of the
 original `.swf` (see the attribution block on the page itself for why).
 
+`web/runs/index.html` shows the conversions made with a real model: Lunar Lander (verified, FAIL
+2/3) and two swf-rs test files (converted, not verified, checked by hand). Each build is shown unchanged,
+together with its run record, report, BehaviorSpec rules and assumptions. These pages are generated
+by `node src/demo/build-run-pages.mjs` from the gitignored run directories in `work/`.
+
 You can also open `docs/verifier-report.html` directly, served the same
 way (served over HTTP; it fetches nothing itself, but the demo page
 embedding it does, so the whole repo root needs to be reachable).

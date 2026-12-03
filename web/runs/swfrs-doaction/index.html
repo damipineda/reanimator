@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swf-rs test: DoAction-CS6.swf - Reanimator</title><style>
+body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 24px auto; padding: 0 16px; color: #1a1a1a; line-height: 1.5; }
+h1 { font-size: 1.6em; margin: 0 0 6px; } h2 { font-size: 1.2em; margin: 26px 0 8px; }
+code, pre { background: #f0f0f0; border-radius: 3px; } code { padding: 1px 5px; } pre { padding: 10px; overflow-x: auto; font-size: 0.9em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92em; margin: 6px 0 12px; display: block; overflow-x: auto; }
+code { overflow-wrap: anywhere; } iframe { max-width: 100%; }
+th, td { border: 1px solid #ddd; padding: 5px 8px; text-align: left; vertical-align: top; } th { background: #f4f4f4; }
+.banner { padding: 10px 14px; border-radius: 4px; margin: 12px 0; border-left: 6px solid #999; background: #f7f7f7; }
+.banner.bad { border-left-color: #b31d1d; background: #fdf1f1; } .banner.warn { border-left-color: #b26b00; background: #fff6e8; }
+.banner.ok { border-left-color: #1a7f37; background: #eef8f0; }
+.PASS { color: #1a7f37; font-weight: 600; } .FAIL, .failed { color: #b31d1d; font-weight: 600; } .SKIPPED, .skipped { color: #777; }
+iframe.game { width: 100%; height: 640px; border: 1px solid #ccc; border-radius: 4px; background: #000; }
+iframe.small { height: 520px; background: #fff; }
+.muted { color: #555; font-size: 0.9em; } nav { margin-bottom: 14px; font-size: 0.95em; }
+details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
+</style></head>
+<body>
+<nav><a href="../index.html">All real-model conversions</a> | <a href="../../index.html">Main demo</a></nav>
+<h1>swf-rs test: DoAction-CS6.swf</h1>
+<p>Converted by <code>reanimator convert</code> with a real model:
+ <code>nvidia/nemotron-3-ultra-550b-a55b:free</code> via <code>openrouter.ai</code> (live-api), on 2026-12-03.
+ Input <code>DoAction-CS6.swf</code>, 51 bytes, SHA-256 <code>d2ae8f727248ba16...</code>.</p>
+<div class="banner warn"><strong>Converted, NOT verified.</strong> There are no scripted scenarios for this file, so nothing compares it with the original automatically. What is listed under "Checked by hand" was observed by a person in a browser.</div>
+<ul>
+<li><strong>Time:</strong> 91.6 s end to end.</li>
+<li><strong>Model calls:</strong> 3 live, 0 cached; 4,931 tokens in, 3,072 out. Cost: $0 (free model; no price configured).</li>
+<li><strong>Repairs:</strong> 1 (the first build did not load).</li>
+<li><strong>Output:</strong> 5 files, 5 assumptions recorded by the Rewriter.</li>
+</ul>
+<h2>The generated build</h2>
+
+<p class="muted">Model-written code, shown exactly as generated. Click inside the frame first so it receives key presses. <a href="build/index.html" target="_blank" rel="noopener">Open in a new tab</a>.</p>
+<iframe class="game small" src="build/index.html" title="Generated build: swf-rs test: DoAction-CS6.swf"></iframe>
+<h2>Checked by hand</h2><ul><li>Opened in Chromium: the page logs &quot;Testing!&quot; once to the browser console, the same as the original trace(&quot;Testing!&quot;). Open the console (F12) to see it.</li></ul>
+
+<h2>Pipeline stages</h2>
+<table><tr><th>Stage</th><th>Status</th><th>Time</th><th>Detail</th></tr><tr><td>extract</td><td class="ok">ok</td><td>2.5 s</td><td>1 files exported with FFDec</td></tr><tr><td>analyzer</td><td class="ok">ok</td><td>22.5 s</td><td>1 rules from 1 files (0 library files, 0 chars, not sent)</td></tr><tr><td>rewriter</td><td class="ok">ok</td><td>38.8 s</td><td>5 files, 4 assumptions recorded</td></tr><tr><td>loadCheck</td><td class="ok">ok</td><td>27.8 s</td><td>loaded cleanly after 1 repair attempt(s)</td></tr><tr><td>verify</td><td class="skipped">skipped</td><td>0.0 s</td><td>no scenarios found at scenarios\DoAction-CS6</td></tr><tr><td>report</td><td class="ok">ok</td><td>0.0 s</td><td>rendered from this record after it was sealed (its own time is not included)</td></tr></table>
+<h2>Model calls</h2>
+<table><tr><th>Call</th><th>Live/cached</th><th>Tokens in</th><th>Tokens out</th><th>Time</th></tr><tr><td>analyzer</td><td>live</td><td>1,034</td><td>487</td><td>22.5 s</td></tr><tr><td>rewriter</td><td>live</td><td>1,280</td><td>1,643</td><td>38.8 s</td></tr><tr><td>repair-1</td><td>live</td><td>2,617</td><td>942</td><td>22.7 s</td></tr></table>
+<h2>Headless load check</h2>
+<table><tr><th>Attempt</th><th>Result</th><th>Errors</th></tr><tr><td>first build</td><td class="FAIL">failed</td><td><code>pageerror: SyntaxError: Unexpected identifier &#39;assert&#39;</code></td></tr><tr><td>after repair 1</td><td class="PASS">loaded</td><td>-</td></tr></table>
+<h2>What was measured, and what was not</h2>
+<ul><li>Analyzer produced a BehaviorSpec with 1 rules, 1 literal strings, 0 assumptions and 1 open notes from 1 source files.</li><li>Rewriter produced 5 files and recorded 5 assumptions.</li><li>The build loaded in a headless browser without errors (after 1 repair attempt(s)).</li></ul>
+<details><summary>Not measured (5)</summary><ul><li>Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).</li><li>Audio: sound effects are not compared.</li><li>Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).</li><li>Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.</li><li>The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec.</li></ul></details>
+<details><summary>Honesty notes (4)</summary><ul><li>Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.</li><li>The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.</li><li>A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.</li><li>Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as &quot;in flight&quot; or unobservable.</li></ul></details>
+<h2>Original ActionScript (extracted with FFDec)</h2>
+<p class="muted"><code>scripts/scripts/frame_1/DoAction.as</code></p><pre>trace(&quot;Testing!&quot;);
+</pre>
+<h2>What the model understood</h2>
+<details><summary>BehaviorSpec rules written by the Analyzer (1)</summary><ul><li>On frame 1, execute a trace statement that outputs the literal string &quot;Testing!&quot; to the debug console. <span class="muted">(frame_1/DoAction.as:1-1)</span></li></ul></details>
+<details><summary>Analyzer notes: open questions it could not resolve (1)</summary><ul><li>Only a single frame action (DoAction) was provided. No library files, images, sounds, fonts, symbol geometry/placement data, or movie text resources were included. This appears to be a minimal test/debug fragment, not a complete simulation. No interactive behavior, physics, UI, or game logic is present in the provided source.</li></ul></details>
+<details open><summary>Assumptions the Rewriter made to fill gaps (5)</summary>
+<table><tr><th>Gap</th><th>Choice made</th><th>Reason given</th></tr><tr><td>Mapping of Flash &#39;frame 1&#39; to HTML5 execution timing</td><td>Treated &#39;On frame 1&#39; as &#39;run once on page load/initialization&#39; since no ongoing frame loop or timeline is described in the BehaviorSpec.</td><td class="muted">BehaviorSpec.rules[0].description</td></tr><tr><td>Trace output destination</td><td>Mapped Flash debug console trace to browser console.log() since there is no Flash debug console in the target environment.</td><td class="muted">BehaviorSpec.outputs[0].description</td></tr><tr><td>Absence of visual rendering</td><td>No canvas or visual output implemented because the BehaviorSpec describes no visual elements, symbol geometry, or rendering rules.</td><td class="muted">BehaviorSpec.notes[0]</td></tr><tr><td>Simulation lifecycle</td><td>The simulation runs the frame 1 action once and terminates; no update loop or further frames are implemented because the BehaviorSpec only describes a single frame action.</td><td class="muted">BehaviorSpec.rules[0], BehaviorSpec.notes[0]</td></tr><tr><td>JSON module import method</td><td>Used fetch() + response.json() instead of static import with import assertions, because import assertions (&#39;assert { type: &quot;json&quot; }&#39;) are not universally supported in all target browsers/headless environments.</td><td class="muted">Error: SyntaxError: Unexpected identifier &#39;assert&#39;</td></tr></table></details>
+<h2>Raw files</h2>
+<ul><li><a href="report.html">Pipeline report (report.html)</a></li><li><a href="run-record.json">Run record (run-record.json)</a></li></ul>
+<p class="muted"><strong>Attribution.</strong> The input is a test file from
+ <a href="https://github.com/Herschel/swf-rs/tree/1f85a779acc001ade1faad72b45e3fbe6e97a3ca/tests/swfs">swf-rs</a> (MIT/Apache-2.0). The extracted ActionScript shown above is copied from it under the MIT license
+ (<a href="source/LICENSE-MIT.txt">license text</a>). The .swf itself is not included in this repository.</p>
+
+</body></html>

@@ -14,10 +14,11 @@ its documentation, and its own prompts/specs/config) and is covered by
 the MIT License in `LICENSE` at the repo root. For completeness, that is
 every tracked file under:
 
-- `.github/`, `.kiro/`, `bin/`, `docs/`, `samples/`, `scenarios/`, `tests/`, `web/`
+- `.github/`, `.kiro/`, `bin/`, `docs/`, `samples/`, `scenarios/`, `tests/`
+- `web/`, except `web/runs/lunar-lander/` (section 2) and `web/runs/swfrs-*/source/` (section 3)
 - `src/app/`, `src/cache/`, `src/cli/`, `src/contracts/`, `src/export/`,
   `src/extract/`, `src/llm/`, `src/localize/`, `src/pipeline/`,
-  `src/prompts/`, `src/tasks/`, `src/verify/`
+  `src/prompts/`, `src/tasks/`, `src/verify/`, `src/demo/`
 - Root files: `.gitignore`, `.nojekyll`, `LICENSE`, `NOTICE.md`,
   `README.md`, `package.json`, `package-lock.json`, `tsconfig.json`,
   `vitest.config.mjs`
@@ -107,8 +108,14 @@ comparison (see `docs/KIRO_NOTES.md`):
 - `src/rewrite/fresh-session-2026-11-16/rewriter-output/src/render.js`
 - `src/rewrite/fresh-session-2026-11-16/rewriter-output/strings.json`
 
-That is every file under `src/rewrite/reference/` and
-`src/rewrite/fresh-session-2026-11-16/`, with no exceptions - including a
+**The real-model conversion shown on the demo page** (`web/runs/lunar-lander/`, in full): the build
+written by `nvidia/nemotron-3-ultra-550b-a55b:free` through `reanimator convert` on 2026-12-03, its
+`run-record.json` and `report.html` (which quote the model's BehaviorSpec of the original), a copy of
+its `strings.json`, and the page `index.html` that presents it. Modified: rewritten from ActionScript
+into JavaScript by an LLM; the build itself is shown unchanged.
+
+That is every file under `src/rewrite/reference/`,
+`src/rewrite/fresh-session-2026-11-16/` and `web/runs/lunar-lander/`, with no exceptions - including a
 couple of individually generic utility files inside them (e.g.
 `clock.js`/`time.js`, small `now()` wrappers with no PhET-specific content
 of their own) that are listed here for completeness because they are
@@ -121,3 +128,11 @@ repository at all (see `samples/SOURCES.md`) and therefore needs no
 license statement here. No screenshot or other image render of the
 original appears anywhere in this repository or on the public demo page
 (`web/index.html`) either, for the same reason.
+
+## 3. Third-party test material from swf-rs - MIT License
+
+`web/runs/swfrs-*/source/*.as` is ActionScript extracted (with FFDec) from test files of
+[swf-rs](https://github.com/Herschel/swf-rs/tree/1f85a779acc001ade1faad72b45e3fbe6e97a3ca/tests/swfs),
+dual-licensed MIT/Apache-2.0, used here under MIT; its license text is copied next to it as
+`LICENSE-MIT.txt`. The `.swf` files themselves are not committed. The generated builds and pages in
+`web/runs/swfrs-*/` (outside `source/`) are Reanimator output and fall under section 1.
