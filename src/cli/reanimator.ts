@@ -5,8 +5,14 @@
 // Exit code: 0 = pipeline completed, 1 = pipeline stopped at a stage, 2 = usage error.
 import { convert } from '../pipeline/convert.js';
 import { defaultDeps } from '../pipeline/defaults.js';
+import { validateSwf } from '../pipeline/swf-validate.js';
+import { runScormCli } from '../export/scorm.js';
+import { runLocalizeCli } from '../localize/localize.js';
+import { readFile } from 'node:fs/promises';
 
 const USAGE = `Usage: reanimator convert <file.swf> [options]
+       reanimator export-scorm <buildDir> --out <file.zip> [--title T] [--allow-external]
+       reanimator localize <buildDir> (--strings-template OUT.json | --translation FILE.json --out DIR) [--strings PATH]
 
 Options:
   --out DIR           where run directories are created (default: work/convert)
@@ -34,6 +40,8 @@ function intFlag(v: string | undefined, name: string): number {
 
 async function main(argv: string[]): Promise<number> {
     const [cmd, ...rest] = argv;
+    if (cmd === 'export-scorm') return runScormCli(rest);
+    if (cmd === 'localize') return runLocalizeCli(rest);
     if (cmd !== 'convert') { console.error(USAGE); return 2; }
     const opts: Parameters<typeof convert>[0] = { swfPath: '' };
     for (let i = 0; i < rest.length; i++) {
@@ -50,6 +58,11 @@ async function main(argv: string[]): Promise<number> {
         else { console.error(`unexpected argument ${a}`); return 2; }
     }
     if (!opts.swfPath) { console.error(USAGE); return 2; }
+    // Requirement 1: reject non-SWF and ActionScript 3 input before any work (and before any LLM spend).
+    // LZMA (ZWS) cannot be inspected without a decoder, so it is let through with a warning; FFDec reads it.
+    const check = validateSwf(await readFile(opts.swfPath), { maxBytes: 200 * 1024 * 1024 });
+    if (!check.ok && check.code !== 'unsupported-compression') { console.error(`Rejected input (${check.code}): ${check.message}`); return 1; }
+    if (!check.ok) console.error(`warning: ${check.message} Continuing without the ActionScript 3 check.`);
 
     const { run, reportPath, recordPath } = await convert(opts, defaultDeps());
     const t = run.llm.totals;
