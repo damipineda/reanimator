@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>parent-fetch fixture</title></head>
+<body><canvas id="c" width="400" height="300"></canvas>
+<script>
+  // Mirrors a real model-written bug: the strings file is next to index.html, but the code
+  // asks for '../strings.json'. That only works when the build is served at a server root.
+  const g = document.getElementById('c').getContext('2d');
+  g.fillStyle = '#888'; g.fillRect(0, 0, 400, 300);
+  fetch('../strings.json').then((r) => r.json()).then((s) => {
+    g.fillStyle = '#fff'; g.font = '20px sans-serif'; g.fillText(s.title, 10, 50);
+  }).catch(() => {});
+</script></body></html>

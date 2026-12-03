@@ -61,6 +61,15 @@ describe('parseSnapshot (pure text parsing)', () => {
 });
 
 describe('loadCheck negative fixtures', () => {
+  it('(parent-fetch) a build that fetches ../strings.json passes at a server root but fails below it', async () => {
+    // At the root, '../strings.json' is clamped to '/strings.json' and silently works.
+    const atRoot = await loadCheck(FIX('parent-fetch'), { settleMs: 300 });
+    expect(atRoot.ok).toBe(true);
+    // Served below the root, as the pipeline now does (src/pipeline/defaults.ts), the 404 shows up.
+    const below = await loadCheck(FIX('parent-fetch'), { settleMs: 300, serverRoot: path.dirname(FIX('parent-fetch')), entry: '/parent-fetch/index.html' });
+    expect(below.ok).toBe(false);
+    expect(below.errors.some((e) => /404/.test(e) && /strings\.json/.test(e))).toBe(true);
+  }, 60000);
   it('(a) a script that throws at load -> error naming the exception and location', async () => {
     const r = await loadCheck(FIX('throws-at-load'), { settleMs: 300 });
     expect(r.ok).toBe(false);

@@ -25,7 +25,10 @@ export function defaultDeps(): ConvertDeps {
         },
         loadCheck: async (buildDir) => {
             const { loadCheck } = await import('../verify/load-check.mjs');
-            const r = await loadCheck(buildDir);
+            // Serve the build BELOW the server root (/build/index.html), the way the app (/runs/<id>/build/)
+            // and GitHub Pages serve it. At the root, a path like '../strings.json' is silently clamped to
+            // '/strings.json' and works; here it escapes the build and 404s, so the repair loop sees it.
+            const r = await loadCheck(buildDir, { serverRoot: path.dirname(buildDir), entry: `/${path.basename(buildDir)}/index.html` });
             return { ok: Boolean(r.ok), errors: r.errors ?? [], warnings: r.warnings ?? [] };
         },
         verifyUnavailable: (swfSha256) => {
