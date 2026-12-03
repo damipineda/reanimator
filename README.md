@@ -15,12 +15,38 @@ below). The tools are a CLI and a local app (`npm run app`, 127.0.0.1 only); the
 demo page is static and never calls a model. SCORM 1.2 export and localization exist
 but were never tested in a real LMS or with a human translator. No second sample.
 
+## Try it yourself (about 15 minutes, free)
+You need Node 20+ and Java 17+ ([Adoptium](https://adoptium.net)).
+```
+git clone https://github.com/damipineda/reanimator.git
+cd reanimator
+npm ci
+npm run setup                          # FFDec, Chromium, Ruffle, sample SWFs (add --with-lunar-lander)
+```
+Get a free key at [openrouter.ai](https://openrouter.ai) (Settings -> Keys; no card). Then, in the
+same terminal (PowerShell shown; use `export` on macOS/Linux):
+```
+$env:REANIMATOR_LLM_PROVIDER = "openai-compatible"
+$env:REANIMATOR_LLM_BASE_URL = "https://openrouter.ai/api/v1"
+$env:REANIMATOR_LLM_MODEL    = "nvidia/nemotron-3-ultra-550b-a55b:free"
+$env:REANIMATOR_LLM_MAX_TOKENS = "32000"
+$env:REANIMATOR_LLM_API_KEY  = Read-Host "OpenRouter key" -MaskInput
+
+npm run convert -- local-samples/swf-rs/PlaceObject2-ClipActions-CS6.swf   # ~2-3 min, 3 model calls
+npm run app                                                                 # or upload in the browser: http://127.0.0.1:8790/
+```
+With `npm run setup -- --with-lunar-lander`, `npm run convert -- local-samples/lunar-lander.swf`
+converts Lunar Lander and verifies it against the original in Ruffle (about 8 minutes). Free models
+allow 50 requests a day, and one conversion uses 3 to 5. Results differ between runs and models;
+the report says what was and was not measured.
+
 ## Install
 ```
 npm install
+npm run setup
 ```
-Requires Java (for FFDec) and Node 20+. See `.kiro/steering/tech.md` for the
-full stack.
+Requires Java (for FFDec) and Node 20+. `npm run setup` downloads FFDec into `tools/` (gitignored);
+`FFDEC_JAR_PATH` overrides it. See `.kiro/steering/tech.md` for the full stack.
 
 ## The sample this repo is built against: PhET's Lunar Lander
 
