@@ -31,3 +31,5 @@ eng.traineddata
 # the structure.md layout; quantitative findings are written to
 # docs/KIRO_NOTES.md instead. Reusable harness code lives in src/.
 /work/
+# SWFs uploaded through the local app (npm run app), named by sha256.
+/uploads/

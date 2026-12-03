@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reanimator - local converter</title>
+<style>
+  body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: #1d1d1f; background: #fafafa; }
+  #banner { position: sticky; top: 0; z-index: 10; background: #8a1c1c; color: #fff; padding: 10px 16px; font-weight: 600; text-align: center; }
+  main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 22px 0 8px; }
+  .muted { color: #666; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; margin: 12px 0; }
+  #error { display: none; background: #fdecea; border: 1px solid #e0a3a0; color: #7a1712; padding: 10px 14px; border-radius: 6px; margin: 12px 0; white-space: pre-wrap; }
+  #info { display: none; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+  td.status { white-space: nowrap; font-weight: 600; }
+  .s-pending { color: #888; } .s-start { color: #1a5fb4; } .s-ok { color: #1e7a34; } .s-failed { color: #b3261e; } .s-skipped { color: #8a6d00; }
+  pre#log { max-height: 320px; overflow: auto; background: #111; color: #ddd; padding: 8px; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  #testServer { display: none; background: #fff4ce; border: 2px solid #c99a00; padding: 10px 14px; border-radius: 6px; font-weight: 600; margin: 10px 0; }
+  iframe { width: 100%; border: 1px solid #bbb; background: #fff; }
+  #buildFrame { height: 640px; }
+  #reportFrame { height: 700px; }
+  button { font: inherit; padding: 6px 16px; }
+  .verdict-PASS { color: #1e7a34; } .verdict-FAIL { color: #b3261e; } .verdict-PARTIAL, .verdict-NON_COMPARABLE, .verdict-SKIPPED { color: #8a6d00; }
+</style>
+</head>
+<body>
+<div id="banner">Verification only works for lunar-lander.swf; other files are converted but NOT verified.</div>
+<main>
+  <h1>Reanimator</h1>
+  <p class="muted">Converts an ActionScript 1/2 Flash movie (.swf) to HTML5/JS on this machine, using the LLM configured in the environment variables of the process that started this app. Each conversion can spend API credit.</p>
+
+  <div class="card">
+    <input type="file" id="file" accept=".swf,application/x-shockwave-flash">
+    <button id="convert" type="button">Convert</button>
+    <span id="busy" class="muted"></span>
+  </div>
+  <div id="error" role="alert"></div>
+  <div id="info" class="card"></div>
+
+  <h2>Stages</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody id="stages"></tbody>
+  </table>
+
+  <details id="logBox">
+    <summary>Raw log (<span id="logCount">0</span> lines)</summary>
+    <pre id="log"></pre>
+  </details>
+
+  <section id="result" hidden>
+    <h2>Result</h2>
+    <div id="testServer">LOCAL TEST SERVER: the LLM endpoint was on this machine (localhost). The output is a test fixture, not the result of a real model.</div>
+    <div class="card"><dl id="summary"></dl></div>
+
+    <section id="buildSection" hidden>
+      <h2>Generated build</h2>
+      <p><strong>The game needs a keyboard:</strong> click inside the game area first so it receives key presses. It runs sandboxed (its own opaque origin, no access to this page or the app's API). <a id="buildLink" target="_blank" rel="noopener noreferrer">Open the build in a new tab</a></p>
+      <iframe id="buildFrame" sandbox="allow-scripts" title="Generated build"></iframe>
+    </section>
+
+    <section id="reportSection" hidden>
+      <h2>Report</h2>
+      <p><a id="reportLink" target="_blank" rel="noopener noreferrer">Open the report in a new tab</a></p>
+      <iframe id="reportFrame" sandbox="" title="Run report"></iframe>
+    </section>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const STAGES = ['extract', 'analyzer', 'rewriter', 'loadCheck', 'verify', 'report'];
+  const MAX_BYTES = 20 * 1024 * 1024;
+  const $ = (id) => document.getElementById(id);
+  let es = null;
+  let logLines = 0;
+
+  function showError(msg) { const e = $('error'); e.textContent = msg; e.style.display = 'block'; }
+  function clearError() { const e = $('error'); e.textContent = ''; e.style.display = 'none'; }
+  function setBusy(b, text) { $('convert').disabled = b; $('file').disabled = b; $('busy').textContent = text || ''; }
+
+  function resetStages() {
+    const tb = $('stages');
+    tb.textContent = '';
+    for (const s of STAGES) {
+      const tr = document.createElement('tr');
+      tr.id = 'stage-' + s;
+      const name = document.createElement('td'); name.textContent = s;
+      const st = document.createElement('td'); st.className = 'status s-pending'; st.textContent = 'pending';
+      const d = document.createElement('td');
+      tr.append(name, st, d);
+      tb.append(tr);
+    }
+  }
+  function setStage(stage, status, detail) {
+    const tr = $('stage-' + stage);
+    if (!tr) return;
+    const st = tr.children[1];
+    st.className = 'status s-' + (['start', 'ok', 'failed', 'skipped'].includes(status) ? status : 'pending');
+    st.textContent = status === 'start' ? 'running...' : status;
+    if (detail || status !== 'start') tr.children[2].textContent = detail || '';
+  }
+  function addLog(line) {
+    const pre = $('log');
+    pre.append(line + '\n');
+    logLines++;
+    $('logCount').textContent = String(logLines);
+    pre.scrollTop = pre.scrollHeight;
+  }
+
+  function row(dl, label, value, cls) {
+    const dt = document.createElement('dt'); dt.textContent = label;
+    const dd = document.createElement('dd'); dd.textContent = value;
+    if (cls) dd.className = cls;
+    dl.append(dt, dd);
+  }
+  const runUrl = (u) => (typeof u === 'string' && u.startsWith('/runs/') ? u : null);
+
+  function renderSummary(s) {
+    $('result').hidden = false;
+    const dl = $('summary');
+    dl.textContent = '';
+    row(dl, 'File', s.fileName || '');
+    row(dl, 'Outcome', s.outcome + (s.failure ? ' (stopped at ' + s.failure.stage + ': ' + s.failure.reason + ')' : ''), s.outcome === 'completed' ? 's-ok' : 's-failed');
+    if (s.note) row(dl, 'Note', s.note);
+    row(dl, 'Model', s.model || '(none: no LLM provider was configured)');
+    row(dl, 'Provider', (s.provider || 'none') + (s.baseUrlHost ? ' @ ' + s.baseUrlHost : ''));
+    row(dl, 'Provider kind', s.providerKind === 'local-test-server' ? 'LOCAL TEST SERVER (not a real model)' : (s.providerKind || 'n/a'), s.providerKind === 'local-test-server' ? 's-skipped' : '');
+    $('testServer').style.display = s.providerKind === 'local-test-server' ? 'block' : 'none';
+    if (s.llm) {
+      row(dl, 'LLM calls', s.llm.liveCalls + ' live, ' + s.llm.cachedCalls + ' cached');
+      row(dl, 'Tokens (billed this run)', s.llm.liveInputTokens + ' in / ' + s.llm.liveOutputTokens + ' out' +
+        (s.llm.savedInputTokens || s.llm.savedOutputTokens ? ' (cache saved ' + s.llm.savedInputTokens + ' in / ' + s.llm.savedOutputTokens + ' out)' : ''));
+      row(dl, 'Estimated cost', s.llm.estimatedCostUsd === null ? 'not computed (no price configured)' : '$' + Number(s.llm.estimatedCostUsd).toFixed(4));
+    } else {
+      row(dl, 'LLM calls', 'none');
+    }
+    row(dl, 'Repair attempts', String(s.repairs ?? 0));
+    if (s.loadCheck) {
+      row(dl, 'Headless load check', s.loadCheck.finalOk ? 'loaded' : 'failed' + (s.loadCheck.lastErrors.length ? ': ' + s.loadCheck.lastErrors.join(' | ') : ''), s.loadCheck.finalOk ? 's-ok' : 's-failed');
+    } else {
+      row(dl, 'Headless load check', 'not run');
+    }
+    const failures = (s.stages || []).filter((x) => x.status === 'failed').map((x) => x.name + ': ' + x.detail);
+    row(dl, 'Failures', failures.length ? failures.join(' | ') : 'none');
+    if (s.verification) {
+      row(dl, 'Verdict', s.verification.status + (s.verification.reason ? ' (' + s.verification.reason + ')' : ''), 'verdict-' + s.verification.status);
+      if (s.verification.scenarios.length) row(dl, 'Scenarios', s.verification.scenarios.map((x) => x.scenarioId + ' ' + x.status).join(', '));
+    } else {
+      row(dl, 'Verdict', 'not verified');
+    }
+    row(dl, 'Distance from the original', s.distanceHeadline || 'n/a');
+    if (s.exitCode !== undefined) row(dl, 'Converter exit code', String(s.exitCode));
+
+    const build = runUrl(s.urls && s.urls.build);
+    $('buildSection').hidden = !build;
+    if (build) { $('buildFrame').src = build; $('buildLink').href = build; }
+    const report = runUrl(s.urls && s.urls.report);
+    $('reportSection').hidden = !report;
+    if (report) { $('reportFrame').src = report; $('reportLink').href = report; }
+  }
+
+  async function start() {
+    clearError();
+    const f = $('file').files[0];
+    if (!f) { showError('Choose a .swf file first.'); return; }
+    if (f.size > MAX_BYTES) { showError('The file is ' + (f.size / 1048576).toFixed(1) + ' MB; the limit is 20 MB.'); return; }
+    if (es) { es.close(); es = null; }
+    resetStages();
+    $('log').textContent = ''; logLines = 0; $('logCount').textContent = '0';
+    $('result').hidden = true; $('info').style.display = 'none';
+    $('buildFrame').removeAttribute('src'); $('reportFrame').removeAttribute('src');
+    setBusy(true, 'Uploading...');
+
+    let res, body;
+    try {
+      res = await fetch('/api/convert', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream', 'X-Filename': encodeURIComponent(f.name) },
+        body: f,
+      });
+      body = await res.json().catch(() => ({}));
+    } catch (e) {
+      setBusy(false);
+      showError('Could not reach the app server: ' + (e && e.message ? e.message : e));
+      return;
+    }
+    if (!res.ok) {
+      setBusy(false);
+      const kind = { 400: 'Not a usable SWF', 403: 'Refused', 409: 'Busy', 413: 'Too large', 415: 'Unsupported', 422: 'Not convertible' }[res.status] || ('HTTP ' + res.status);
+      showError(kind + ': ' + (body.message || res.statusText));
+      return;
+    }
+    const info = $('info');
+    info.textContent = 'Converting ' + body.fileName + ' (SWF v' + body.swf.version + ', ' + (body.swf.compression === 'zlib' ? 'zlib-compressed' : 'uncompressed') +
+      ', ' + body.swf.width + 'x' + body.swf.height + ' px, ' + body.swf.frameCount + ' frames). ' +
+      (body.verifyExpected ? 'This is the harness file: the verifier will run against the original.' : 'This file will be converted but NOT verified.');
+    info.style.display = 'block';
+    setBusy(true, 'Converting... (this can take minutes)');
+
+    es = new EventSource('/api/jobs/' + encodeURIComponent(body.jobId) + '/events');
+    es.addEventListener('stage', (ev) => { const p = JSON.parse(ev.data); setStage(p.stage, p.status, p.detail); });
+    es.addEventListener('log', (ev) => { const p = JSON.parse(ev.data); addLog((p.stream === 'stderr' ? '[stderr] ' : '') + p.line); });
+    es.addEventListener('done', (ev) => {
+      es.close(); es = null;
+      setBusy(false);
+      renderSummary(JSON.parse(ev.data));
+    });
+    es.onerror = () => { if (es && es.readyState !== EventSource.CLOSED) $('busy').textContent = 'Connection to the app lost, reconnecting...'; };
+  }
+
+  resetStages();
+  $('convert').addEventListener('click', start);
+})();
+</script>
+</body>
+</html>
