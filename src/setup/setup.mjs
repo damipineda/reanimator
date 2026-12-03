@@ -363,9 +363,10 @@ function printSummary() {
   console.log(`  1. Configure the LLM (OpenRouter via its OpenAI-compatible API)${win ? ' in PowerShell' : ''}:`);
   console.log(`       ${setVar('REANIMATOR_LLM_PROVIDER', 'openai-compatible')}`);
   console.log(`       ${setVar('REANIMATOR_LLM_BASE_URL', 'https://openrouter.ai/api/v1')}`);
-  console.log(`       ${setVar('REANIMATOR_LLM_MODEL', '<model id>')}`);
-  console.log(`       ${setVar('REANIMATOR_LLM_API_KEY', '<your OpenRouter key>')}`);
-  console.log('  2. Convert a sample:  npm run convert -- local-samples/swf-rs/DoAction-CS6.swf');
+  console.log(`       ${setVar('REANIMATOR_LLM_MODEL', 'nvidia/nemotron-3-ultra-550b-a55b:free')}`);
+  console.log(`       ${setVar('REANIMATOR_LLM_MAX_TOKENS', '32000')}`);
+    console.log(`       ${setVar('REANIMATOR_LLM_API_KEY', '<your free key from openrouter.ai>')}`);
+  console.log('  2. Convert a sample:  npm run convert -- local-samples/swf-rs/PlaceObject2-ClipActions-CS6.swf');
   console.log('  3. Or use the local app (127.0.0.1):  npm run app');
   return 0;
 }

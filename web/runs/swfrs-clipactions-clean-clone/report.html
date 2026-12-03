@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reanimator report: PlaceObject2-ClipActions-CS6.swf (completed)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; color: #1a1a1a; line-height: 1.5; overflow-wrap: anywhere; }
+  h1 { font-size: 1.5em; margin: 0.2em 0; }
+  h2 { font-size: 1.3em; margin-top: 2em; border-top: 1px solid #ddd; padding-top: 0.8em; }
+  h3 { font-size: 1.1em; margin-top: 1.4em; }
+  h4 { font-size: 1em; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0.6em 0; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; font-size: 0.92em; vertical-align: top; }
+  th { background: #f3f3f3; }
+  table.kv th { width: 14em; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  .badge { color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 0.85em; white-space: nowrap; }
+  .note { background: #fff8e1; border-left: 4px solid #e0a800; padding: 10px 14px; font-size: 0.92em; }
+  .note ul { margin: 0; }
+  .muted { color: #666; font-size: 0.88em; }
+  .bad { color: #b31d1d; }
+  .failure { background: #fdecea; border-left: 4px solid #b31d1d; padding: 10px 14px; margin: 0.8em 0; }
+  .banner { padding: 16px 18px; margin: 1.2em 0; border-radius: 6px; font-size: 1.15em; }
+  .banner-test { background: #b31d1d; color: #fff; border: 3px solid #7a1212; }
+  .banner-none { background: #eee; border: 2px solid #999; }
+  .distance { background: #f4f8ff; border: 2px solid #2b5db3; border-radius: 6px; padding: 4px 18px 14px; }
+  .distance h2 { border-top: 0; margin-top: 0.6em; }
+  .headline { font-size: 1.2em; font-weight: 600; }
+  .notmeasured { background: #fff; border: 2px dashed #b31d1d; border-radius: 6px; padding: 4px 14px 8px; margin-top: 1em; }
+  .notmeasured h3 { color: #b31d1d; margin-top: 0.6em; }
+  .assumptions { border-left: 4px solid #e0a800; background: #fffdf3; padding: 4px 14px 8px; margin-top: 1em; }
+  details { margin: 0.6em 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 3em; border-top: 1px solid #ddd; color: #666; font-size: 0.85em; }
+  @media (max-width: 600px) { body { padding: 10px; } th, td { padding: 4px 6px; } table.kv th { width: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reanimator conversion report: <code>PlaceObject2-ClipActions-CS6.swf</code></h1>
+  <p class="outcome">Outcome: <span class="badge" style="background:#1a7f37">completed</span>
+    <span class="muted">"completed" means the pipeline ran to the end. It does not mean the output matches the original: see the distance and verification sections below.</span></p>
+  
+  <div class="scroll"><table class="kv">
+    <tr><th>Input file</th><td><code>PlaceObject2-ClipActions-CS6.swf</code></td></tr>
+    <tr><th>SHA-256</th><td><code title="2e94c1fe1f2e43ab79362990aee0fa843a5c6d270432dc5df73c750589c1dc1a">2e94c1fe1f2e43ab</code> <span class="muted">(first 16 characters; full hash on hover)</span></td></tr>
+    <tr><th>Size</th><td>163 bytes</td></tr>
+    <tr><th>Started</th><td>2026-12-03T17:55:31.918Z</td></tr>
+    <tr><th>Finished</th><td>2026-12-03T17:58:11.680Z</td></tr>
+    <tr><th>Duration</th><td>159.8 s</td></tr>
+  </table></div>
+</header>
+<p class="muted">LLM provider kind: <code>live-api</code> (provider openai-compatible, model nvidia/nemotron-3-ultra-550b-a55b:free).</p>
+
+<section id="distance" class="distance">
+  <h2>How far is this from the original?</h2>
+  <p class="headline">No comparison with the original was made (no scenarios found at scenarios\PlaceObject2-ClipActions-CS6). The build loads, but its behavior is unverified; this report makes no claim that it matches the original.</p>
+  <h3>Measured facts</h3>
+  <ul><li>Analyzer produced a BehaviorSpec with 3 rules, 3 literal strings, 0 assumptions and 4 open notes from 3 source files.</li><li>Rewriter produced 10 files and recorded 7 assumptions.</li><li>The build loaded in a headless browser without errors (first attempt).</li></ul>
+  <div class="notmeasured">
+    <h3>NOT measured</h3>
+    <p class="muted">Nothing in this list was checked. Do not read any of it as matching the original.</p>
+    <ul><li>Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).</li><li>Audio: sound effects are not compared.</li><li>Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).</li><li>Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.</li><li>The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec.</li></ul>
+  </div>
+</section>
+
+<section id="verification">
+  <h2>Verification</h2>
+  
+  <p class="overall">Overall verification: <span class="badge" style="background:#555">SKIPPED</span> <span></span></p>
+  <p class="note"><strong>Verification was skipped.</strong> Reason: no scenarios found at scenarios\PlaceObject2-ClipActions-CS6</p>
+  <p class="muted"><em>No per-scenario results were recorded.</em></p>
+</section>
+
+<section id="produced">
+  <h2>What the pipeline produced</h2>
+  <h3>Analyzer</h3>
+  
+  <p>Read <strong>3</strong> file(s), <strong>113</strong> characters. Spec title (as written by the LLM): <code>Simple Interactive Clip with Key and Mouse Tracing</code></p>
+  <details><summary>Input files (3)</summary>
+<ul><li>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as</li><li>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as</li><li>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as</li></ul>
+</details>
+  <div class="scroll"><table class="kv">
+    <tr><th>BehaviorSpec</th><td>inputs 2 · state 0 · rules 3 · outputs 1 · notes 4 · literalStrings 3 · assumptions 0</td></tr>
+  </table></div>
+  <details><summary>Rules (3)</summary>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Rule</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>When the &#39;c&#39; key is pressed, trace the string &#39;B&#39; to the output console</td><td>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as:1-3</td></tr>
+<tr><td>2</td><td>When the mouse is pressed or released over the clip, trace the string &#39;A&#39; to the output console</td><td>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as:1-3</td></tr>
+<tr><td>3</td><td>On every frame enterFrame event, trace the string &#39;C&#39; to the output console</td><td>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as:1-3</td></tr>
+</tbody>
+</table></div>
+</details>
+  <details><summary>Literal strings (3)</summary>
+<div class="scroll"><table>
+<thead><tr><th>Source name</th><th>Value (verbatim)</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td><code>trace output in on(keyPress c)</code></td><td><code>B</code></td><td>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as:2</td></tr>
+<tr><td><code>trace output in on(release,press)</code></td><td><code>A</code></td><td>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as:2</td></tr>
+<tr><td><code>trace output in onClipEvent(enterFrame)</code></td><td><code>C</code></td><td>frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as:2</td></tr>
+</tbody>
+</table></div>
+</details>
+  <details><summary>Notes: open questions left unresolved (4)</summary>
+<ul><li>No library files, images, sounds, fonts, symbol geometry, or placement data were provided. The on-stage position, size, and visual appearance of the clip (PlaceObject2_2_1) are unknown.</li><li>The clip action records suggest this is a movie clip instance placed on frame 1 of the main timeline, but the parent timeline structure is not provided.</li><li>The trace() calls are debugging outputs; no visible UI changes or user-facing text rendering occurs in the provided code.</li><li>No variables, persistent state, or complex logic are present in the given files.</li></ul>
+</details>
+  <details><summary>Analyzer assumptions (0)</summary>
+<p class="muted"><em>None.</em></p>
+</details>
+  <h3>Rewriter</h3>
+  
+  <p>Generated <strong>10</strong> file(s), 12,153 bytes in total.</p>
+  <div class="scroll"><table>
+<thead><tr><th>File</th><th>Bytes</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>1,403</td></tr>
+<tr><td><code>src/clip.js</code></td><td>1,675</td></tr>
+<tr><td><code>src/events.js</code></td><td>2,813</td></tr>
+<tr><td><code>src/logic.js</code></td><td>1,240</td></tr>
+<tr><td><code>src/main.js</code></td><td>2,900</td></tr>
+<tr><td><code>src/now.js</code></td><td>243</td></tr>
+<tr><td><code>src/renderer.js</code></td><td>901</td></tr>
+<tr><td><code>src/state.js</code></td><td>327</td></tr>
+<tr><td><code>src/strings.js</code></td><td>447</td></tr>
+<tr><td><code>strings.json</code></td><td>204</td></tr>
+</tbody>
+</table></div>
+  <p class="muted">The generated build files live on the author's machine under <code>work\convert\2e94c1fe1f2e43ab\build</code> and are not published.</p>
+  <div class="assumptions">
+    <h4>Rewriter assumptions: 7 gap(s) the model filled with its own choice</h4>
+    <p class="muted">Each row is a point the BehaviorSpec did not settle. The generated build may differ from the original wherever one of these choices does.</p>
+    <div class="scroll"><table>
+<thead><tr><th>What was unspecified</th><th>Choice made</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td>Clip visual appearance, position, and size</td><td>Created a 120x80px blue rectangle at (100,100) with label &#39;Clip (position/size unknown)&#39; and a red &#39;POSITION/SIZE UNKNOWN&#39; watermark. The BehaviorSpec explicitly states these are unknown.</td><td>BehaviorSpec.notes[0]: &#39;The on-stage position, size, and visual appearance of the clip (PlaceObject2_2_1) are unknown.&#39;</td></tr>
+<tr><td>Frame rate for enterFrame loop</td><td>Assumed 24 FPS (1000/24 ≈ 41.67ms per frame), which was the common default frame rate for Flash movies. The BehaviorSpec does not specify a frame rate.</td><td>BehaviorSpec.rules[2]: &#39;On every frame enterFrame event&#39; - no frame rate given.</td></tr>
+<tr><td>Mouse event target scope and release behavior</td><td>Mouse events are attached to the canvas. Press triggers trace &#39;A&#39; immediately on mousedown over clip. Release triggers trace &#39;A&#39; only if mouseup occurs over the clip AND the press started on the clip (mouseDownOnClip flag). This matches Flash&#39;s on(release, press) semantics where both events fire when the interaction occurs over the clip.</td><td>BehaviorSpec.inputs[1]: &#39;Mouse press and release events on the clip trigger a trace output&#39;; BehaviorSpec.rules[1]: &#39;When the mouse is pressed or released over the clip&#39;</td></tr>
+<tr><td>Keyboard event scope</td><td>Key listener attached to window (global). Pressing &#39;c&#39; or &#39;C&#39; anywhere triggers trace &#39;B&#39;. Flash&#39;s on(keyPress c) typically required the clip or movie to have focus; we assume global for accessibility.</td><td>BehaviorSpec.inputs[0]: &#39;Pressing the &#39;c&#39; key triggers a trace output&#39;</td></tr>
+<tr><td>Trace output destination</td><td>Trace strings (&#39;A&#39;, &#39;B&#39;, &#39;C&#39;) are written to browser console via console.log with &#39;[trace] &#39; prefix. Original Flash trace() wrote to debug output console; no UI rendering of trace output occurs per BehaviorSpec.outputs[0].</td><td>BehaviorSpec.outputs[0]: &#39;Text strings &#39;A&#39;, &#39;B&#39;, or &#39;C&#39; written to the Flash debug output console via trace()&#39;</td></tr>
+<tr><td>Separate render loop vs enterFrame loop</td><td>Implemented two separate loops: renderLoop (requestAnimationFrame, ~60fps) for visual updates, and enterFrameLoop (fixed 24fps interval) for the onClipEvent(enterFrame) trace &#39;C&#39;. This satisfies requirement #5 for different update rates.</td><td>BehaviorSpec.rules[2] (enterFrame) vs visual rendering needs; Rewriter requirement #5</td></tr>
+<tr><td>No persistent state</td><td>State object is empty ({}) as per BehaviorSpec.state = []. Logic functions accept and return state but do not mutate or persist anything.</td><td>BehaviorSpec.state: []</td></tr>
+</tbody>
+</table></div>
+  </div>
+</section>
+
+<section id="loadcheck">
+  <h2>Headless load check</h2>
+  
+  <p>Final result: <span class="badge" style="background:#1a7f37">loads without errors</span>
+     · repair attempts used: <strong>0</strong> of at most 2
+     <span class="muted">(attempt 1 is the first build; any attempt above 1 is a repair)</span></p>
+  <div class="scroll"><table>
+<thead><tr><th>Attempt</th><th>Result</th><th>Errors</th><th>Warnings</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>—</td><td>—</td></tr>
+</tbody>
+</table></div>
+  <p class="muted">The load check only shows the page loads in a headless browser. It does not show the behaviour is right.</p>
+</section>
+
+<section id="stages">
+  <h2>Pipeline stages</h2>
+  
+  <div class="scroll"><table>
+<thead><tr><th>Stage</th><th>Status</th><th>ms</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><code>extract</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>2,421</td><td>3 files exported with FFDec</td></tr>
+<tr><td><code>analyzer</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>23,893</td><td>3 rules from 3 files (0 library files, 0 chars, not sent)</td></tr>
+<tr><td><code>rewriter</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>130,818</td><td>10 files, 7 assumptions recorded</td></tr>
+<tr><td><code>loadCheck</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>2,624</td><td>loaded cleanly on the first attempt</td></tr>
+<tr><td><code>verify</code></td><td><span class="badge" style="background:#555">skipped</span></td><td>0</td><td>no scenarios found at scenarios\PlaceObject2-ClipActions-CS6</td></tr>
+<tr><td><code>report</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>0</td><td>rendered from this record after it was sealed (its own time is not included)</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="llm">
+  <h2>LLM usage &amp; cost</h2>
+  <div class="scroll"><table>
+<thead><tr><th>Stage</th><th>Live / cached</th><th>Provider / model</th><th>Input tokens</th><th>Output tokens</th><th>ms</th><th>Cache key (first 12)</th></tr></thead>
+<tbody>
+<tr><td>analyzer</td><td><span class="badge" style="background:#1a7f37">live</span></td><td>openai-compatible / nvidia/nemotron-3-ultra-550b-a55b:free</td><td>1,148</td><td>902</td><td>23,880</td><td><code>604a83a58a11</code></td></tr>
+<tr><td>rewriter</td><td><span class="badge" style="background:#1a7f37">live</span></td><td>openai-compatible / nvidia/nemotron-3-ultra-550b-a55b:free</td><td>1,712</td><td>4,604</td><td>130,802</td><td><code>9278a20fd3e7</code></td></tr>
+</tbody>
+</table></div>
+  <div class="scroll"><table class="kv">
+    <tr><th>Calls</th><td>2 live, 0 cached</td></tr>
+    <tr><th>Tokens billed in this run (live calls)</th><td>2,860 in + 5,506 out = <strong>8,366</strong></td></tr>
+    <tr><th>Tokens saved by the cache</th><td>0 in + 0 out = 0 <span class="muted">(what the original live calls used; not spent in this run)</span></td></tr>
+  </table></div>
+  <p class="note">Not computed: no price configured (REANIMATOR_LLM_PRICE_INPUT_PER_MTOK / REANIMATOR_LLM_PRICE_OUTPUT_PER_MTOK) - token counts above are exact as reported by the API</p>
+  <p class="note">Kiro credits are not visible to the pipeline and are not included.</p>
+</section>
+
+<section id="honesty">
+  <h2>Honesty notes</h2>
+  <div class="note"><ul><li>Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.</li><li>The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.</li><li>A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.</li><li>Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as &quot;in flight&quot; or unobservable.</li></ul></div>
+</section>
+
+<section id="config">
+  <h2>Config &amp; provenance</h2>
+  <div class="scroll"><table class="kv">
+    <tr><th>Provider</th><td>openai-compatible</td></tr>
+    <tr><th>Model</th><td>nvidia/nemotron-3-ultra-550b-a55b:free</td></tr>
+    <tr><th>Base URL host</th><td>openrouter.ai</td></tr>
+    <tr><th>Provider kind</th><td>live-api</td></tr>
+    <tr><th>Max repair attempts</th><td>2</td></tr>
+    <tr><th>Schema version</th><td>1</td></tr>
+  </table></div>
+  <h3>Prompt files (SHA-256 as used in this run)</h3>
+  <p class="muted">If a hash differs between two runs, the prompt changed.</p>
+  <div class="scroll"><table>
+<thead><tr><th>Prompt file</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td><code>analyzer.md</code></td><td><code>1199f5a2ee283ea0efb671bfca3ef4275100aa648686493427e21826e58ee0a5</code></td></tr>
+<tr><td><code>rewriter.md</code></td><td><code>9111b40fb3d26d5ceabbd8431e8f09c701e30229223305d72b03d2d3dd54dec0</code></td></tr>
+<tr><td><code>repair.md</code></td><td><code>a08e8ca35bac8ce143da197ceab499220f3294dc21782db564bba4b8904e1d3e</code></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p>Generated by reanimator; contains derived text only, no renders of the original file.</p>
+</footer>
+</body>
+</html>

@@ -19,12 +19,13 @@ but were never tested in a real LMS or with a human translator. No second sample
 You need Node 20+ and Java 17+ ([Adoptium](https://adoptium.net)).
 ```
 git clone https://github.com/damipineda/reanimator.git
-cd reanimator
+cd reanimator                          # npm ci may warn about skipped install scripts; nothing here needs them
 npm ci
 npm run setup                          # FFDec, Chromium, Ruffle, sample SWFs (add --with-lunar-lander)
 ```
 Get a free key at [openrouter.ai](https://openrouter.ai) (Settings -> Keys; no card). Then, in the
-same terminal (PowerShell shown; use `export` on macOS/Linux):
+same terminal (PowerShell 7 shown; in Windows PowerShell 5.1 `-MaskInput` does not exist and the key
+would be echoed, so set the variable directly. On macOS/Linux use `export NAME=value`):
 ```
 $env:REANIMATOR_LLM_PROVIDER = "openai-compatible"
 $env:REANIMATOR_LLM_BASE_URL = "https://openrouter.ai/api/v1"
@@ -100,8 +101,15 @@ repair), 38,954 tokens in and 26,397 out, at $0 on a free model.
   0 m/s, an implausible value.
 - The Rewriter recorded 16 assumptions for things the source did not give it, including
   stage size, initial fuel, landing-spot positions and boulders.
-- One run, one model: model output is not deterministic, so another run can give different
-  code and a different verdict. Before that run, the command had only been tested against a
+- **A bug the load check missed:** that build loads `fetch('../strings.json')`, which only works at
+  a server root. The load check now serves builds below the root. Re-run with it (same cached
+  Analyzer/Rewriter responses), the conversion fails: two repairs did not fix it, so it was not
+  verified. Both runs are on the demo pages (`web/runs/`).
+- **Other inputs:** two swf-rs test files (MIT) converted and behave correctly when checked by hand
+  (not verified automatically). One of them was converted again on a fresh clone following
+  "Try it yourself", and it loaded first time with different code.
+- Model output is not deterministic, so another run can give different code and a different
+  verdict. Before that run, the command had only been tested against a
   local server replaying recorded responses.
 
 Before any work, `convert` checks the input: anything without an FWS/CWS/ZWS signature, and
@@ -176,7 +184,7 @@ AI-only build's hard-coded "Boulder crash!"). For the hand-built rebuild, pass
 ```
 npm test
 ```
-232 tests in 14 files: the hand-built rebuild's unit tests, property-based tests
+246 tests in 15 files (plus 1 skipped that needs a machine without FFDec): the hand-built rebuild's unit tests, property-based tests
 (`fast-check`: scenario round-trip, verdict monotonicity, fuel never negative, SCORM manifest
 lists exactly the packaged files, identity translation is byte-identical), the pipeline
 orchestrator, LLM provider/cache, SWF validation, the app server (Host/Origin, upload limits,

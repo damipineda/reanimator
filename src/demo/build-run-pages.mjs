@@ -36,8 +36,18 @@ const RUNS = [
         handChecked: [
             'Opened in Chromium: the lander falls from 50 m; after about 4 s it is at 37 m with vY = -6.5 m/s, which matches lunar gravity (1.62 m/s² × 4 s).',
             'Graphics are primitive: a triangle for the lander, a line for the ground and one landing zone. The readouts on the left overlap the attitude circle and the Sound checkbox.',
-            "Bug the load check missed: the code loads its strings with fetch('../strings.json'), which only works when the build sits at a server root. See the note above the game.",
+            "Bug the load check missed: the code loads its strings with fetch('../strings.json'), which only works when the build sits at a server root. See the note above the game. This led to a stricter load check; see the follow-up run.",
         ],
+        followUp: { slug: 'lunar-lander-strict', text: 'Follow-up: after this bug, the load check was changed to serve builds below the server root. The same conversion, re-run with the stricter check, no longer passes.' },
+    },
+    {
+        slug: 'lunar-lander-strict',
+        runDir: 'work/convert-live2/bfcc79493c0c7d18',
+        title: 'PhET Lunar Lander, re-run with the stricter load check',
+        origin: 'swf-phet',
+        showBuild: false,
+        intro: 'Same input, same model and the same cached Analyzer and Rewriter responses as the first run. The only change is the load check: it now serves the build below the server root, so the fetch(\'../strings.json\') bug fails instead of passing silently. Two new repair calls were made. Neither fixed the build: the first introduced a duplicate declaration, the second brought back the 404. The pipeline stopped there and did not verify it. Shown because a failed run is part of the evidence.',
+        handChecked: [],
     },
     {
         slug: 'swfrs-doaction',
@@ -55,6 +65,17 @@ const RUNS = [
             'Opened in Chromium: "C" is appended on every frame (onClipEvent(enterFrame)), and pressing the "c" key appends "B" (on(keyPress "c")).',
             'One mouse click on the blue clip appended "A" twice, once on press and once on release, because the handler is on(release, press). That is what the source asks for; it was not compared against the original in a Flash player.',
             'The first repair replaced strings.json with a strings.js module, so this build cannot be translated with `reanimator localize`.',
+        ],
+    },
+    {
+        slug: 'swfrs-clipactions-clean-clone',
+        runDir: 'work/convert-judge/2e94c1fe1f2e43ab',
+        title: 'swf-rs test: PlaceObject2-ClipActions-CS6.swf, second run from a fresh clone',
+        origin: 'swf-rs',
+        intro: 'Run by following the README "Try it yourself" steps on a fresh clone (git clone, npm ci, npm run setup, then convert) with a new cache, so every model call was live. Same model as the first run, different code: this time the first build loaded without any repair.',
+        handChecked: [
+            'Opened in Chromium (console lines counted): "[trace] C" on every frame; a click on the clip added two "[trace] A" lines (press and release); the "c" key added one "[trace] B". Same behaviour as the first run.',
+            'Unlike the first run, the trace goes only to the browser console (F12), not to the page. The clip is labelled "position/size unknown", because the model was not given the clip geometry, and the help box partly covers it.',
         ],
     },
 ];
@@ -117,7 +138,9 @@ function buildRunPage(run, rec) {
     const repairs = (rec.loadCheck?.attempts ?? []).filter((a) => a.attempt > 1).length;
     const banner = verified
         ? `<div class="banner ${v.status === 'PASS' ? 'ok' : 'bad'}"><strong>Verified against the original: ${esc(v.status)}.</strong> ${esc(rec.distance.headline)}</div>`
-        : `<div class="banner warn"><strong>Converted, NOT verified.</strong> There are no scripted scenarios for this file, so nothing compares it with the original automatically. What is listed under "Checked by hand" was observed by a person in a browser.</div>`;
+        : !rec.loadCheck?.finalOk
+            ? `<div class="banner bad"><strong>The build did not load, so it was not verified.</strong> ${esc(rec.distance.headline)}</div>`
+            : `<div class="banner warn"><strong>Converted, NOT verified.</strong> There are no scripted scenarios for this file, so nothing compares it with the original automatically. What is listed under "Checked by hand" was observed by a person in a browser.</div>`;
 
     const stages = rec.stages.map((s) => `<tr><td>${esc(s.name)}</td><td class="${esc(s.status)}">${esc(s.status)}</td><td>${secs(s.ms)}</td><td>${esc(s.detail)}</td></tr>`).join('');
     const calls = rec.llm.calls.map((c) => `<tr><td>${esc(c.stage)}</td><td>${c.cached ? 'cached' : 'live'}</td><td>${num(c.inputTokens)}</td><td>${num(c.outputTokens)}</td><td>${secs(c.ms)}</td></tr>`).join('');
@@ -146,6 +169,7 @@ ${sourceFiles.map((f) => `<p class="muted"><code>${esc(f.name)}</code></p><pre>$
 
     return page(run.title, `<nav><a href="../index.html">All real-model conversions</a> | <a href="../../index.html">Main demo</a></nav>
 <h1>${esc(run.title)}</h1>
+${run.intro ? `<p>${esc(run.intro)}</p>` : ''}
 <p>Converted by <code>reanimator convert</code> with a real model:
  <code>${esc(rec.config.model)}</code> via <code>${esc(rec.config.baseUrlHost)}</code> (${esc(rec.config.providerKind)}), on ${esc(rec.startedAt.slice(0, 10))}.
  Input <code>${esc(rec.input.file)}</code>, ${num(rec.input.bytes)} bytes, SHA-256 <code>${esc(rec.input.sha256.slice(0, 16))}...</code>.</p>
@@ -157,9 +181,12 @@ ${banner}
 <li><strong>Output:</strong> ${num(rec.rewriter?.files?.length)} files, ${num(rec.rewriter?.assumptions?.length)} assumptions recorded by the Rewriter.</li>
 </ul>
 <h2>The generated build</h2>
-${stringsNote(run)}
+${run.showBuild === false
+        ? `<div class="banner bad"><strong>This build does not load.</strong> It is not embedded here. Its files are kept for inspection: <a href="build/index.html" target="_blank" rel="noopener">build/index.html</a> (expect an error).</div>`
+        : `${stringsNote(run)}
 <p class="muted">Model-written code, shown exactly as generated. Click inside the frame first so it receives key presses. <a href="build/index.html" target="_blank" rel="noopener">Open in a new tab</a>.</p>
-<iframe class="${iframeClass}" src="build/index.html" title="Generated build: ${esc(run.title)}"></iframe>
+<iframe class="${iframeClass}" src="build/index.html" title="Generated build: ${esc(run.title)}"></iframe>`}
+${run.followUp ? `<div class="banner warn">${esc(run.followUp.text)} <a href="../${esc(run.followUp.slug)}/index.html">See the follow-up run</a>.</div>` : ''}
 ${hand}
 ${scen}
 <h2>Pipeline stages</h2>
@@ -188,7 +215,9 @@ function buildIndex(entries, rejected) {
     const rows = entries.map(({ run, rec }) => {
         const v = rec.verification;
         const verified = v && v.status !== 'SKIPPED' && v.scenarios?.length;
-        const result = verified ? `<span class="${esc(v.status)}">${esc(v.status)}</span>: ${esc(rec.distance.headline)}` : '<strong>Not verified</strong> (no scenarios); checked by hand';
+        const result = verified ? `<span class="${esc(v.status)}">${esc(v.status)}</span>: ${esc(rec.distance.headline)}`
+            : !rec.loadCheck?.finalOk ? `<span class="FAIL">Did not load</span> after ${(rec.loadCheck?.attempts ?? []).length - 1} repair(s); not verified`
+            : '<strong>Not verified</strong> (no scenarios); checked by hand';
         const repairs = (rec.loadCheck?.attempts ?? []).filter((a) => a.attempt > 1).length;
         return `<tr><td><a href="${esc(run.slug)}/index.html">${esc(run.title)}</a></td><td>${result}</td><td>${rec.llm.totals.liveCalls}</td><td>${repairs}</td><td>${rec.wallSeconds} s</td></tr>`;
     }).join('');
@@ -207,9 +236,15 @@ function buildIndex(entries, rejected) {
 <p class="muted">Other <a href="${SWFRS_URL}">swf-rs test files</a>, run through the same input check. Refusing ActionScript 3 and
  script-less files before any model call is the intended behaviour; two AS1/2 files were accepted but not converted, to save requests.</p>
 <table><tr><th>File</th><th>What happened</th><th>Model calls</th></tr>${rej}</table>
-<p class="muted">Every first build failed to load, each time because of how it loaded strings.json: as a JavaScript module (Lunar Lander) or with the
- obsolete <code>assert { type: 'json' }</code> syntax (both swf-rs files). The load check caught it and one repair fixed it each time.
- The Rewriter prompt was not changed to prevent this, so that these results stay comparable.</p>
+<h2>What these runs show</h2>
+<ul>
+<li>The first build failed to load in ${entries.filter(({ rec }) => rec.loadCheck?.attempts?.[0]?.ok === false).length} of ${entries.length} runs, every time over how it loaded
+ strings.json: as a JavaScript module (Lunar Lander) or with the obsolete <code>assert { type: 'json' }</code> syntax (the first two swf-rs runs).
+ The Rewriter prompt was not changed to prevent this, so that the runs stay comparable.</li>
+<li>A bug found by hand (Lunar Lander's <code>fetch('../strings.json')</code>) led to a stricter load check. Re-run with it, the same
+ conversion no longer passes: two repairs did not fix it. A real pipeline fails like this, and the record shows exactly where.</li>
+<li>The same input and model gave different code on a fresh clone (ClipActions: one repair the first time, none the second). Model output is not deterministic.</li>
+</ul>
 <p class="muted">Generated by <code>src/demo/build-run-pages.mjs</code> from each run's <code>run-record.json</code>.
  PhET material: CC BY 3.0, see <a href="../../NOTICE.md">NOTICE.md</a>. swf-rs material: MIT.</p>
 `);

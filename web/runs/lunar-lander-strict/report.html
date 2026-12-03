@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reanimator report: lunar-lander.swf (completed)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; color: #1a1a1a; line-height: 1.5; overflow-wrap: anywhere; }
+  h1 { font-size: 1.5em; margin: 0.2em 0; }
+  h2 { font-size: 1.3em; margin-top: 2em; border-top: 1px solid #ddd; padding-top: 0.8em; }
+  h3 { font-size: 1.1em; margin-top: 1.4em; }
+  h4 { font-size: 1em; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0.6em 0; }
+  th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; font-size: 0.92em; vertical-align: top; }
+  th { background: #f3f3f3; }
+  table.kv th { width: 14em; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+  .badge { color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 0.85em; white-space: nowrap; }
+  .note { background: #fff8e1; border-left: 4px solid #e0a800; padding: 10px 14px; font-size: 0.92em; }
+  .note ul { margin: 0; }
+  .muted { color: #666; font-size: 0.88em; }
+  .bad { color: #b31d1d; }
+  .failure { background: #fdecea; border-left: 4px solid #b31d1d; padding: 10px 14px; margin: 0.8em 0; }
+  .banner { padding: 16px 18px; margin: 1.2em 0; border-radius: 6px; font-size: 1.15em; }
+  .banner-test { background: #b31d1d; color: #fff; border: 3px solid #7a1212; }
+  .banner-none { background: #eee; border: 2px solid #999; }
+  .distance { background: #f4f8ff; border: 2px solid #2b5db3; border-radius: 6px; padding: 4px 18px 14px; }
+  .distance h2 { border-top: 0; margin-top: 0.6em; }
+  .headline { font-size: 1.2em; font-weight: 600; }
+  .notmeasured { background: #fff; border: 2px dashed #b31d1d; border-radius: 6px; padding: 4px 14px 8px; margin-top: 1em; }
+  .notmeasured h3 { color: #b31d1d; margin-top: 0.6em; }
+  .assumptions { border-left: 4px solid #e0a800; background: #fffdf3; padding: 4px 14px 8px; margin-top: 1em; }
+  details { margin: 0.6em 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 3em; border-top: 1px solid #ddd; color: #666; font-size: 0.85em; }
+  @media (max-width: 600px) { body { padding: 10px; } th, td { padding: 4px 6px; } table.kv th { width: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reanimator conversion report: <code>lunar-lander.swf</code></h1>
+  <p class="outcome">Outcome: <span class="badge" style="background:#1a7f37">completed</span>
+    <span class="muted">"completed" means the pipeline ran to the end. It does not mean the output matches the original: see the distance and verification sections below.</span></p>
+  
+  <div class="scroll"><table class="kv">
+    <tr><th>Input file</th><td><code>lunar-lander.swf</code></td></tr>
+    <tr><th>SHA-256</th><td><code title="bfcc79493c0c7d189140a34c997563eb499c0a791fdfe969bb3463a2001a6a97">bfcc79493c0c7d18</code> <span class="muted">(first 16 characters; full hash on hover)</span></td></tr>
+    <tr><th>Size</th><td>369,662 bytes</td></tr>
+    <tr><th>Started</th><td>2026-12-03T17:47:43.681Z</td></tr>
+    <tr><th>Finished</th><td>2026-12-03T17:50:59.982Z</td></tr>
+    <tr><th>Duration</th><td>196.3 s</td></tr>
+  </table></div>
+</header>
+<p class="muted">LLM provider kind: <code>live-api</code> (provider openai-compatible, model nvidia/nemotron-3-ultra-550b-a55b:free).</p>
+
+<section id="distance" class="distance">
+  <h2>How far is this from the original?</h2>
+  <p class="headline">The generated build never loaded cleanly, so no behavior was compared with the original. Distance from the original: not measurable; the build is not usable as it stands.</p>
+  <h3>Measured facts</h3>
+  <ul><li>Analyzer produced a BehaviorSpec with 42 rules, 5 literal strings, 0 assumptions and 15 open notes from 33 source files.</li><li>Rewriter produced 10 files and recorded 17 assumptions.</li><li>The build did NOT load cleanly after 3 attempt(s): HTTP 404 for strings.json | console.error: Failed to load strings.json: Error: HTTP 404 at loadStrings (http://127.0.0.1:58819/build/js/main.js:44:29) at build/js/main.js:47.</li></ul>
+  <div class="notmeasured">
+    <h3>NOT measured</h3>
+    <p class="muted">Nothing in this list was checked. Do not read any of it as matching the original.</p>
+    <ul><li>Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).</li><li>Audio: sound effects are not compared.</li><li>Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).</li><li>Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.</li><li>The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec.</li></ul>
+  </div>
+</section>
+
+<section id="verification">
+  <h2>Verification</h2>
+  
+  <p class="overall">Overall verification: <span class="badge" style="background:#555">SKIPPED</span> <span></span></p>
+  <p class="note"><strong>Verification was skipped.</strong> Reason: the build did not load, so there is nothing to run</p>
+  <p class="muted"><em>No per-scenario results were recorded.</em></p>
+</section>
+
+<section id="produced">
+  <h2>What the pipeline produced</h2>
+  <h3>Analyzer</h3>
+  
+  <p>Read <strong>33</strong> file(s), <strong>42,520</strong> characters. Spec title (as written by the LLM): <code>Lunar Lander Simulation</code></p>
+  <details><summary>Input files (33)</summary>
+<ul><li>__Packages/Constants.as</li><li>__Packages/ControlButton.as</li><li>__Packages/Internationalizer.as</li><li>__Packages/Lander.as</li><li>__Packages/ScoreKeeper.as</li><li>__Packages/SoundMaker.as</li><li>__Packages/Util.as</li><li>DefineSprite_106/frame_1/DoAction.as</li><li>DefineSprite_115_introPlaque/frame_1/DoAction.as</li><li>DefineSprite_118/frame_1/DoAction.as</li><li>DefineSprite_120/frame_1/DoAction.as</li><li>DefineSprite_129_landingSpeedReport/frame_1/DoAction.as</li><li>DefineSprite_136/frame_1/DoAction.as</li><li>DefineSprite_139/frame_8/DoAction.as</li><li>DefineSprite_14/frame_1/DoAction.as</li><li>DefineSprite_14/frame_2/DoAction.as</li><li>DefineSprite_140_lander/frame_1/DoAction.as</li><li>DefineSprite_143_landingSpot/frame_1/DoAction.as</li><li>DefineSprite_147_scoreReadout/frame_1/DoAction.as</li><li>DefineSprite_15_myCheckBox/frame_1/DoAction.as</li><li>DefineSprite_152_boulderCrashReport/frame_1/DoAction.as</li><li>DefineSprite_23_helpButton/frame_1/DoAction.as</li><li>DefineSprite_23_helpButton/frame_2/DoAction.as</li><li>DefineSprite_23_helpButton/frame_3/DoAction.as</li><li>DefineSprite_23_helpButton/frame_4/DoAction.as</li><li>DefineSprite_23_helpButton/frame_5/DoAction.as</li><li>DefineSprite_28_ResetButton/frame_1/DoAction.as</li><li>DefineSprite_52/frame_1/DoAction.as</li><li>DefineSprite_55/frame_1/DoAction.as</li><li>DefineSprite_58/frame_1/DoAction.as</li><li>DefineSprite_93/frame_8/DoAction.as</li><li>frame_1/DoAction_2.as</li><li>frame_1/DoAction.as</li></ul>
+</details>
+  <div class="scroll"><table class="kv">
+    <tr><th>BehaviorSpec</th><td>inputs 12 · state 20 · rules 42 · outputs 11 · notes 15 · literalStrings 5 · assumptions 0</td></tr>
+  </table></div>
+  <details><summary>Rules (42)</summary>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Rule</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Physics simulation runs at 25 Hz (40 ms interval) via setInterval calling evolveOneTimeStep</td><td>Lander.as:86-89</td></tr>
+<tr><td>2</td><td>Time step dt computed from getTimer() difference divided by 1000 (seconds)</td><td>Lander.as:91-92</td></tr>
+<tr><td>3</td><td>While above surface (pos.y &gt; 0): acceleration.x = thrust * cosTheta / currentMass; acceleration.y = thrust * sinTheta / currentMass - g (g = 1.6 m/s²)</td><td>Lander.as:95-100</td></tr>
+<tr><td>4</td><td>Position updated using kinematic equations: pos += vel*dt + 0.5*accel*dt²; velocity updated: vel += accel*dt</td><td>Lander.as:108-113</td></tr>
+<tr><td>5</td><td>Fuel consumed per time step: remainingFuel -= thrust * dt / specificI (specificI = 3050 s)</td><td>Lander.as:146-147</td></tr>
+<tr><td>6</td><td>If fuel fraction &lt; 10% and fuel low alarm not yet sounded, play fuel alarm sound once</td><td>Lander.as:148-151</td></tr>
+<tr><td>7</td><td>If fuel reaches 0 and fuel out alarm not yet sounded, play fuel alarm sound (loop mode 3)</td><td>Lander.as:152-155</td></tr>
+<tr><td>8</td><td>Current mass = empty mass (6839 kg) + remaining fuel</td><td>Lander.as:156</td></tr>
+<tr><td>9</td><td>If remaining fuel &lt; 0, clamp to 0 and set thrust to 0</td><td>Lander.as:157-159</td></tr>
+<tr><td>10</td><td>When pos.y &lt;= 0 while inFlight: compute landing speed = sqrt(vx² + vy²), zero velocity/acceleration, set pos.y = 0, angle = 0, cosTheta = 1, sinTheta = 0, thrust = 0</td><td>Lander.as:101-110</td></tr>
+<tr><td>11</td><td>Soft landing: landingSpeed &lt; 2 m/s AND |angle| &lt; 0.2 rad (~11.5°) → crashState = &#39;softLanded&#39;</td><td>Lander.as:111-113</td></tr>
+<tr><td>12</td><td>Hard landing: landingSpeed &lt; 6 m/s AND |angle| &lt; 0.2 rad → crashState = &#39;hardLanded&#39;</td><td>Lander.as:114-116</td></tr>
+<tr><td>13</td><td>Crash landing: otherwise → crashState = &#39;crashLanded&#39;, fuel set to 0, explosion sound played</td><td>Lander.as:117-121</td></tr>
+<tr><td>14</td><td>After landing, if pos.y &lt;= 0 and vy &lt; 0 and not inFlight, clamp position and zero all motion</td><td>Lander.as:113-117</td></tr>
+<tr><td>15</td><td>Left/Right arrow keys rotate lander by ±3° (π/60 rad) per press, updating cosTheta/sinTheta; only allowed when crashState != &#39;crashLanded&#39;</td><td>Lander.as:185-204</td></tr>
+<tr><td>16</td><td>Side thrust animation and sound played on rotation input when not crashLanded</td><td>Lander.as:186-188,196-198</td></tr>
+<tr><td>17</td><td>Up/Down arrow keys increase/decrease thrust by 5% of maxThrust (45000 N)</td><td>frame_1/DoAction.as:157-163</td></tr>
+<tr><td>18</td><td>Spacebar toggles thrust between 0 and maxThrust</td><td>frame_1/DoAction.as:164-169</td></tr>
+<tr><td>19</td><td>Thrust clamped to [0, maxThrust]; sound adjusts: max thrust = full thrust sound loop, partial = volume proportional to thrust%, zero = thrust off sound</td><td>Lander.as:170-184</td></tr>
+<tr><td>20</td><td>P key toggles pause: stops/starts physics interval, shows/hides paused sign, stops/starts all sounds</td><td>frame_1/DoAction.as:170-183</td></tr>
+<tr><td>21</td><td>R key calls reset() which reinitializes lander position, score, clears landing marks, resets view magnification</td><td>frame_1/DoAction.as:184-187,285-300</td></tr>
+<tr><td>22</td><td>Sound checkbox toggles SoundMaker.soundOn and stops all sounds when turned off</td><td>DefineSprite_118/frame_1/DoAction.as:1-14</td></tr>
+<tr><td>23</td><td>Vectors checkbox toggles arrowsShown and visibility of velAccArrows_mc</td><td>DefineSprite_120/frame_1/DoAction.as:1-16</td></tr>
+<tr><td>24</td><td>Help button shows help plaque, pauses simulation, stops sounds; clicking again resumes</td><td>frame_1/DoAction.as:267-283</td></tr>
+<tr><td>25</td><td>Reset button calls reset()</td><td>frame_1/DoAction.as:42-43</td></tr>
+<tr><td>26</td><td>Start button on intro plaque calls startGame() which begins physics and sets onEnterFrame to updateGame</td><td>DefineSprite_115_introPlaque/frame_1/DoAction.as:1-4,frame_1/DoAction.as:223-225</td></tr>
+<tr><td>27</td><td>updateGame() runs every frame: updates view position (pos * pixPerMeter, pixPerMeter = 7), detects boulder crash, detects landing, updates gauges, handles auto-zoom</td><td>frame_1/DoAction.as:227-254</td></tr>
+<tr><td>28</td><td>Auto-zoom: if lander screen Y &gt; 75% stage height and Nmag &lt; 1, zoom in 3x; if lander screen Y &lt; 5% stage height and Nmag &gt; -2, zoom out 3x</td><td>frame_1/DoAction.as:242-249</td></tr>
+<tr><td>29</td><td>Horizontal camera tracking: keep lander between 10% and 90% of stage width</td><td>frame_1/DoAction.as:250-254</td></tr>
+<tr><td>30</td><td>Lander body rotation displayed as angle * radToDeg (radToDeg = 180/π)</td><td>frame_1/DoAction.as:255-256</td></tr>
+<tr><td>31</td><td>Thrust visual: thrust_mc _yscale = 200 * (thrust/maxThrust), alpha = 20 + 60 * (thrust/maxThrust)</td><td>frame_1/DoAction.as:257-259</td></tr>
+<tr><td>32</td><td>Velocity/acceleration arrows shown when arrowsShown: arrow width = 15 * speed magnitude, rotation = -atan2(y,x) * radToDeg</td><td>frame_1/DoAction.as:270-295</td></tr>
+<tr><td>33</td><td>Boulder crash detection: test two points at ±0.45*bodyWidth horizontally and +0.32*bodyHeight vertically from lander center against boulders_mc</td><td>frame_1/DoAction.as:297-319</td></tr>
+<tr><td>34</td><td>Right boulder hit: thrust=0, vx=-2, angle=-10°, rightDamage frame, fuel=0, boulderCrash=true</td><td>frame_1/DoAction.as:311-317</td></tr>
+<tr><td>35</td><td>Left boulder hit: thrust=0, vx=+2, angle=+10°, leftDamage frame, fuel=0, boulderCrash=true</td><td>frame_1/DoAction.as:318-324</td></tr>
+<tr><td>36</td><td>Landing detection: when crashState changes from inFlight, update score, show landingSpeedReport with landing speed and appropriate message</td><td>frame_1/DoAction.as:328-365</td></tr>
+<tr><td>37</td><td>Score update: if landed on a landingSpot not previously landed on and not crashLanded, add spotScore_arr[spotNbr] (values: 0,30,10,10,5,10,10,5,10,10,5,10,5,10,50,30); softLanded adds 10 bonus; increment soft/hard landing counters</td><td>ScoreKeeper.as:23-40</td></tr>
+<tr><td>38</td><td>Crash landing messages: if landingSpeed &lt;= 12 m/s → &#39;Crash landing, legs damaged.&#39; (bottomDamage frame); if &gt; 12 m/s → &#39;Crash landing, crew killed.&#39; (destroyed frame)</td><td>frame_1/DoAction.as:354-361</td></tr>
+<tr><td>39</td><td>Landing marks created at each landing position (landingMark1, landingMark2, ...) and cleared on reset</td><td>frame_1/DoAction.as:337-339,292-294</td></tr>
+<tr><td>40</td><td>HUD gauges updated every frame: artificial horizon rotation = angle*radToDeg, height = round(pos.y), thrust = round(thrust), range = round(pos.x), fuel gauge bar green&gt;10% else red, vX/vY displayed with sign and one decimal</td><td>frame_1/DoAction.as:260-269,DefineSprite_52/frame_1/DoAction.as:1-16,DefineSprite_55/frame_1/DoAction.as:1-20,DefineSprite_58/frame_1/DoAction.as:1-20</td></tr>
+<tr><td>41</td><td>Score display updated after each landing</td><td>frame_1/DoAction.as:336-337</td></tr>
+<tr><td>42</td><td>Internationalizer sets all UI text fields from simStrings resource bundle (XML not provided)</td><td>Internationalizer.as:12-50</td></tr>
+</tbody>
+</table></div>
+</details>
+  <details><summary>Literal strings (5)</summary>
+<div class="scroll"><table>
+<thead><tr><th>Source name</th><th>Value (verbatim)</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td><code>landingSpeed_str</code></td><td><code>Landing speed = </code></td><td>frame_1/DoAction.as:382</td></tr>
+<tr><td><code>softLanding_str</code></td><td><code>Soft Landing.</code></td><td>frame_1/DoAction.as:383</td></tr>
+<tr><td><code>hardLanding_str</code></td><td><code>Hard Landing</code></td><td>frame_1/DoAction.as:384</td></tr>
+<tr><td><code>crashDamaged_str</code></td><td><code>Crash landing, legs damaged.</code></td><td>frame_1/DoAction.as:385</td></tr>
+<tr><td><code>crashKilled_str</code></td><td><code>Crash landing, crew killed.</code></td><td>frame_1/DoAction.as:386</td></tr>
+</tbody>
+</table></div>
+</details>
+  <details><summary>Notes: open questions left unresolved (15)</summary>
+<ul><li>All user-facing string values (button labels, help text, messages) are loaded from an external XML resource bundle (simStrings) which was NOT included in the decompiled files. The ActionScript only contains fallback/default literals for a few strings (landingSpeed_str, softLanding_str, hardLanding_str, crashDamaged_str, crashKilled_str). Actual displayed text cannot be verified without the XML.</li><li>Library symbols (images, sounds, fonts, movie clip geometries, landing spot positions, boulder positions) are NOT included. Visual layout, collision shapes, and exact on-stage placement cannot be verified from code alone.</li><li>The simStrings keys referenced in Internationalizer.as include: altitude, range, vX, vY, thrust, fuel, full, empty, sound, vectors, score, reset, help, unpause, label1-7, start, paused, softLandingsColon, hardLandingsColon, landingSpeedEq, softLanding, hardLanding, crash1, crash2, hitBoulder, help1-3, r, p, velVector, accVector, longHelp. Their values are unknown.</li><li>The landingSpots array and spotScore_arr suggest 15 landing spots (indices 1-15), but their positions and sizes are defined in the missing library symbol &#39;landingSpots_mc&#39;.</li><li>Boulder positions and shapes are defined in missing &#39;boulders_mc&#39; symbol.</li><li>Sound linkage identifiers (&#39;sideThrust&#39;, &#39;fuelAlarm&#39;, &#39;thrust&#39;, &#39;explode&#39;) refer to sounds in the library not provided.</li><li>The FlashCommon class (edu.colorado.phet.flashcommon.FlashCommon) and SimStrings class are external dependencies not provided.</li><li>Stage dimensions (stageW, stageH) are read from Stage.width/height at runtime; exact values unknown.</li><li>The view magnification logic uses Nmag levels -2 to 1 (zoom out 9x to zoom in 3x) but the maximum zoom constraints depend on stage size.</li><li>Lander initial position: initX=45, initY=50 (meters). This is set in frame_1/DoAction.as but could be overridden by intro plaque.</li><li>The help button has two label states (buttonLabel1=&#39;help&#39;, buttonLabel2=&#39;unpause&#39;) and 5 frames for different visual states.</li><li>The fuel gauge shows &#39;full&#39; and &#39;empty&#39; labels (from simStrings) and switches from green to red bar at 10% fuel.</li><li>The artificial horizon (gymbal_mc) rotates opposite to lander angle to stay level with horizon.</li><li>Landing detection uses hitTest between landerBody_mc and landingSpots children; spotNbr parsed from spot clip name (e.g., &#39;spot3&#39; → 3).</li><li>The score array spotScore_arr has 16 entries (index 0-15) but spotNbr starts at 1; index 0 value is 0 (unused).</li></ul>
+</details>
+  <details><summary>Analyzer assumptions (0)</summary>
+<p class="muted"><em>None.</em></p>
+</details>
+  <h3>Rewriter</h3>
+  
+  <p>Generated <strong>10</strong> file(s), 34,247 bytes in total.</p>
+  <div class="scroll"><table>
+<thead><tr><th>File</th><th>Bytes</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>2,508</td></tr>
+<tr><td><code>js/constants.js</code></td><td>2,571</td></tr>
+<tr><td><code>js/input.js</code></td><td>3,244</td></tr>
+<tr><td><code>js/main.js</code></td><td>9,864</td></tr>
+<tr><td><code>js/now.js</code></td><td>119</td></tr>
+<tr><td><code>js/physics.js</code></td><td>6,123</td></tr>
+<tr><td><code>js/render.js</code></td><td>6,483</td></tr>
+<tr><td><code>js/sound.js</code></td><td>632</td></tr>
+<tr><td><code>js/state.js</code></td><td>1,338</td></tr>
+<tr><td><code>strings.json</code></td><td>1,365</td></tr>
+</tbody>
+</table></div>
+  <p class="muted">The generated build files live on the author's machine under <code>work\convert-live2\bfcc79493c0c7d18\build</code> and are not published.</p>
+  <div class="assumptions">
+    <h4>Rewriter assumptions: 17 gap(s) the model filled with its own choice</h4>
+    <p class="muted">Each row is a point the BehaviorSpec did not settle. The generated build may differ from the original wherever one of these choices does.</p>
+    <div class="scroll"><table>
+<thead><tr><th>What was unspecified</th><th>Choice made</th><th>Citation</th></tr></thead>
+<tbody>
+<tr><td>Stage dimensions (width, height) in pixels are not provided; assumed 800x600.</td><td>STAGE_WIDTH = 800, STAGE_HEIGHT = 600</td><td>BehaviorSpec notes: &#39;Stage dimensions (stageW, stageH) are read from Stage.width/height at runtime; exact values unknown.&#39;</td></tr>
+<tr><td>Initial fuel mass not specified; assumed 1000 kg.</td><td>INITIAL_FUEL = 1000 kg</td><td>BehaviorSpec state includes remainingFuel but no initial value; typical lunar lander simulations start with ~1000 kg fuel.</td></tr>
+<tr><td>Lander physical dimensions (width, height) for boulder collision detection not provided; assumed 4m width, 3m height.</td><td>LANDER_WIDTH = 4, LANDER_HEIGHT = 3</td><td>BehaviorSpec rules mention &#39;0.45*bodyWidth&#39; and &#39;0.32*bodyHeight&#39; but actual bodyWidth/bodyHeight unknown.</td></tr>
+<tr><td>Landing spot positions, sizes, and count not provided; assumed 15 spots evenly spaced with scores from spotScore_arr.</td><td>Created LANDING_SPOTS array with 15 entries, x positions every ~70m, width 10m, score from spotScore_arr.</td><td>BehaviorSpec notes: &#39;landingSpots array and spotScore_arr suggest 15 landing spots (indices 1-15), but their positions and sizes are defined in the missing library symbol.&#39;</td></tr>
+<tr><td>Boulder positions and shapes not provided; assumed three boulders at arbitrary positions.</td><td>Created BOULDERS array with three circles at (200,10), (500,15), (800,5) with radii 5,7,4 meters.</td><td>BehaviorSpec notes: &#39;Boulder positions and shapes are defined in missing boulders_mc symbol.&#39;</td></tr>
+<tr><td>Sound implementation details (Web Audio API) not specified; implemented stub functions that log to console.</td><td>sound.js provides placeholder functions; no actual audio playback.</td><td>BehaviorSpec notes: &#39;Sound linkage identifiers refer to sounds in the library not provided.&#39;</td></tr>
+<tr><td>Help plaque and intro plaque content not provided; used placeholder strings from strings.json.</td><td>Created minimal help/intro text using string keys from Internationalizer.as list.</td><td>BehaviorSpec notes: &#39;The simStrings keys referenced in Internationalizer.as include: ... help1-3, longHelp. Their values are unknown.&#39;</td></tr>
+<tr><td>Landing detection uses hitTest between landerBody_mc and landingSpots children; implemented as simple x-range overlap.</td><td>Lander considered landed on spot if its x position within spot&#39;s x ± width/2.</td><td>BehaviorSpec notes: &#39;Landing detection uses hitTest between landerBody_mc and landingSpots children; spotNbr parsed from spot clip name.&#39;</td></tr>
+<tr><td>Auto-zoom logic uses Nmag levels -2 to 1 with factor 3; implemented MAG_LEVELS array accordingly.</td><td>MAG_LEVELS = [1/9, 1/3, 1, 3] corresponding to Nmag = -2, -1, 0, 1.</td><td>BehaviorSpec rules: &#39;Auto-zoom: if lander screen Y &gt; 75% stage height and Nmag &lt; 1, zoom in 3x; if lander screen Y &lt; 5% stage height and Nmag &gt; -2, zoom out 3x.&#39;</td></tr>
+<tr><td>Fuel low alarm threshold at 10% of initial fuel; implemented using INITIAL_FUEL constant.</td><td>Fuel fraction = remainingFuel / INITIAL_FUEL; alarm when &lt; 0.1.</td><td>BehaviorSpec rules: &#39;If fuel fraction &lt; 10% and fuel low alarm not yet sounded, play fuel alarm sound once.&#39;</td></tr>
+<tr><td>Score array spotScore_arr has 16 entries (index 0-15) but spotNbr starts at 1; index 0 value is 0 (unused). Used as provided.</td><td>spotScore_arr = [0,30,10,10,5,10,10,5,10,10,5,10,5,10,50,30] mapped to spots 1-15.</td><td>BehaviorSpec notes: &#39;The score array spotScore_arr has 16 entries (index 0-15) but spotNbr starts at 1; index 0 value is 0 (unused).&#39;</td></tr>
+<tr><td>The physics loop uses setTimeout to approximate 25 Hz (40 ms) with variable dt computed from actual elapsed time, per BehaviorSpec.</td><td>physicsLoop uses setTimeout with PHYSICS_INTERVAL_MS = 40, but dt = (now - lastPhysicsTime)/1000.</td><td>BehaviorSpec rules: &#39;Physics simulation runs at 25 Hz (40 ms interval) via setInterval calling evolveOneTimeStep&#39; and &#39;Time step dt computed from getTimer() difference divided by 1000 (seconds)&#39;.</td></tr>
+<tr><td>The simulation uses two separate loops: physics loop (fixed interval) and render loop (requestAnimationFrame), as required.</td><td>physicsLoop and renderLoop are separate functions, started independently.</td><td>Requirement #5: &#39;If the BehaviorSpec describes two different update rates ... implement them as two separate, separately-named functions/loops&#39;.</td></tr>
+<tr><td>All user-visible text placed in strings.json, including literalStrings from BehaviorSpec and placeholders for unknown simStrings keys.</td><td>strings.json contains all keys from Internationalizer.as list plus the five literalStrings.</td><td>Requirement #2: &#39;All user-visible text must live in a single strings.json file&#39; and BehaviorSpec literalStrings.</td></tr>
+<tr><td>Game logic implemented as pure functions (stepPhysics, handleKeyDown, etc.) with no DOM access or side effects.</td><td>stepPhysics is pure; input handlers mutate state but are separate from physics; render reads state only.</td><td>Requirement #3: &#39;Game/simulation logic ... must be written as pure functions&#39;.</td></tr>
+<tr><td>Time accessed only via exported now() function (in now.js).</td><td>now.js exports now() using performance.now(); physicsLoop and other time-sensitive code use now().</td><td>Requirement #4: &#39;Any code that needs elapsed time must go through a single exported now() function&#39;.</td></tr>
+<tr><td>strings.json cannot be imported as an ES module due to strict MIME type checking; loaded at runtime via fetch() instead.</td><td>main.js uses fetch(&#39;../strings.json&#39;) to load strings asynchronously before initializing UI and starting loops.</td><td>Load check error: &#39;Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of &quot;application/json&quot;&#39;.</td></tr>
+</tbody>
+</table></div>
+  </div>
+</section>
+
+<section id="loadcheck">
+  <h2>Headless load check</h2>
+  
+  <p>Final result: <span class="badge" style="background:#b31d1d">did not load cleanly</span>
+     · repair attempts used: <strong>2</strong> of at most 2
+     <span class="muted">(attempt 1 is the first build; any attempt above 1 is a repair)</span></p>
+  <div class="scroll"><table>
+<thead><tr><th>Attempt</th><th>Result</th><th>Errors</th><th>Warnings</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span class="badge" style="background:#b31d1d">errors</span></td><td><ul><li>console.error: Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of &quot;application/json&quot;. Strict MIME type checking is enforced for module scripts per HTML spec. at build/strings.json:1</li></ul></td><td>—</td></tr>
+<tr><td>2</td><td><span class="badge" style="background:#b31d1d">errors</span></td><td><ul><li>pageerror: SyntaxError: Identifier &#39;MAG_LEVELS&#39; has already been declared</li></ul></td><td>—</td></tr>
+<tr><td>3</td><td><span class="badge" style="background:#b31d1d">errors</span></td><td><ul><li>HTTP 404 for strings.json</li><li>console.error: Failed to load strings.json: Error: HTTP 404 at loadStrings (http://127.0.0.1:58819/build/js/main.js:44:29) at build/js/main.js:47</li></ul></td><td>—</td></tr>
+</tbody>
+</table></div>
+  <p class="muted">The load check only shows the page loads in a headless browser. It does not show the behaviour is right.</p>
+</section>
+
+<section id="stages">
+  <h2>Pipeline stages</h2>
+  
+  <div class="scroll"><table>
+<thead><tr><th>Stage</th><th>Status</th><th>ms</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><code>extract</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>7,517</td><td>344 files exported with FFDec</td></tr>
+<tr><td><code>analyzer</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>3,484</td><td>42 rules from 33 files (255 library files, 897564 chars, not sent)</td></tr>
+<tr><td><code>rewriter</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>27</td><td>10 files, 16 assumptions recorded</td></tr>
+<tr><td><code>loadCheck</code></td><td><span class="badge" style="background:#b31d1d">failed</span></td><td>185,265</td><td>still failing after 2 repair attempt(s)</td></tr>
+<tr><td><code>verify</code></td><td><span class="badge" style="background:#555">skipped</span></td><td>0</td><td>the build did not load, so there is nothing to run</td></tr>
+<tr><td><code>report</code></td><td><span class="badge" style="background:#1a7f37">ok</span></td><td>0</td><td>rendered from this record after it was sealed (its own time is not included)</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="llm">
+  <h2>LLM usage &amp; cost</h2>
+  <div class="scroll"><table>
+<thead><tr><th>Stage</th><th>Live / cached</th><th>Provider / model</th><th>Input tokens</th><th>Output tokens</th><th>ms</th><th>Cache key (first 12)</th></tr></thead>
+<tbody>
+<tr><td>analyzer</td><td><span class="badge" style="background:#555">CACHED</span></td><td>openai-compatible / nvidia/nemotron-3-ultra-550b-a55b:free</td><td>14,457</td><td>5,661</td><td>8</td><td><code>c84e766e1d50</code></td></tr>
+<tr><td>rewriter</td><td><span class="badge" style="background:#555">CACHED</span></td><td>openai-compatible / nvidia/nemotron-3-ultra-550b-a55b:free</td><td>5,957</td><td>14,486</td><td>10</td><td><code>a3a6952ae5f5</code></td></tr>
+<tr><td>repair-1</td><td><span class="badge" style="background:#1a7f37">live</span></td><td>openai-compatible / nvidia/nemotron-3-ultra-550b-a55b:free</td><td>18,542</td><td>5,059</td><td>92,486</td><td><code>2e1a18250a10</code></td></tr>
+<tr><td>repair-2</td><td><span class="badge" style="background:#1a7f37">live</span></td><td>openai-compatible / nvidia/nemotron-3-ultra-550b-a55b:free</td><td>18,779</td><td>5,239</td><td>85,541</td><td><code>c6f1f383b3c1</code></td></tr>
+</tbody>
+</table></div>
+  <div class="scroll"><table class="kv">
+    <tr><th>Calls</th><td>2 live, 2 cached</td></tr>
+    <tr><th>Tokens billed in this run (live calls)</th><td>37,321 in + 10,298 out = <strong>47,619</strong></td></tr>
+    <tr><th>Tokens saved by the cache</th><td>20,414 in + 20,147 out = 40,561 <span class="muted">(what the original live calls used; not spent in this run)</span></td></tr>
+  </table></div>
+  <p class="note">Not computed: no price configured (REANIMATOR_LLM_PRICE_INPUT_PER_MTOK / REANIMATOR_LLM_PRICE_OUTPUT_PER_MTOK) - token counts above are exact as reported by the API</p>
+  <p class="note">Kiro credits are not visible to the pipeline and are not included.</p>
+</section>
+
+<section id="honesty">
+  <h2>Honesty notes</h2>
+  <div class="note"><ul><li>2 of 4 LLM calls were replayed from the local SHA-256 cache: the model was not re-run for them, and the token counts shown for them are those of the original call, not new spend.</li><li>Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.</li><li>The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.</li><li>A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.</li><li>Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as &quot;in flight&quot; or unobservable.</li></ul></div>
+</section>
+
+<section id="config">
+  <h2>Config &amp; provenance</h2>
+  <div class="scroll"><table class="kv">
+    <tr><th>Provider</th><td>openai-compatible</td></tr>
+    <tr><th>Model</th><td>nvidia/nemotron-3-ultra-550b-a55b:free</td></tr>
+    <tr><th>Base URL host</th><td>openrouter.ai</td></tr>
+    <tr><th>Provider kind</th><td>live-api</td></tr>
+    <tr><th>Max repair attempts</th><td>2</td></tr>
+    <tr><th>Schema version</th><td>1</td></tr>
+  </table></div>
+  <h3>Prompt files (SHA-256 as used in this run)</h3>
+  <p class="muted">If a hash differs between two runs, the prompt changed.</p>
+  <div class="scroll"><table>
+<thead><tr><th>Prompt file</th><th>SHA-256</th></tr></thead>
+<tbody>
+<tr><td><code>analyzer.md</code></td><td><code>1199f5a2ee283ea0efb671bfca3ef4275100aa648686493427e21826e58ee0a5</code></td></tr>
+<tr><td><code>rewriter.md</code></td><td><code>9111b40fb3d26d5ceabbd8431e8f09c701e30229223305d72b03d2d3dd54dec0</code></td></tr>
+<tr><td><code>repair.md</code></td><td><code>a08e8ca35bac8ce143da197ceab499220f3294dc21782db564bba4b8904e1d3e</code></td></tr>
+</tbody>
+</table></div>
+</section>
+
+<footer>
+  <p class="attribution">PhET Interactive Simulations / University of Colorado / <a href="https://phet.colorado.edu">https://phet.colorado.edu</a><br>
+  This work has been modified from the original</p>
+  <p>Generated by reanimator; contains derived text only, no renders of the original file.</p>
+</footer>
+</body>
+</html>

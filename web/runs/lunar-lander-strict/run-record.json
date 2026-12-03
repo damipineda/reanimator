@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "input": {
+    "file": "lunar-lander.swf",
+    "sha256": "bfcc79493c0c7d189140a34c997563eb499c0a791fdfe969bb3463a2001a6a97",
+    "bytes": 369662
+  },
+  "startedAt": "2026-12-03T17:47:43.681Z",
+  "finishedAt": "2026-12-03T17:50:59.982Z",
+  "wallSeconds": 196.3,
+  "config": {
+    "provider": "openai-compatible",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "baseUrlHost": "openrouter.ai",
+    "providerKind": "live-api",
+    "promptHashes": {
+      "analyzer.md": "1199f5a2ee283ea0efb671bfca3ef4275100aa648686493427e21826e58ee0a5",
+      "rewriter.md": "9111b40fb3d26d5ceabbd8431e8f09c701e30229223305d72b03d2d3dd54dec0",
+      "repair.md": "a08e8ca35bac8ce143da197ceab499220f3294dc21782db564bba4b8904e1d3e"
+    },
+    "maxRepairAttempts": 2
+  },
+  "stages": [
+    {
+      "name": "extract",
+      "status": "ok",
+      "ms": 7517,
+      "detail": "344 files exported with FFDec"
+    },
+    {
+      "name": "analyzer",
+      "status": "ok",
+      "ms": 3484,
+      "detail": "42 rules from 33 files (255 library files, 897564 chars, not sent)"
+    },
+    {
+      "name": "rewriter",
+      "status": "ok",
+      "ms": 27,
+      "detail": "10 files, 16 assumptions recorded"
+    },
+    {
+      "name": "loadCheck",
+      "status": "failed",
+      "ms": 185265,
+      "detail": "still failing after 2 repair attempt(s)"
+    },
+    {
+      "name": "verify",
+      "status": "skipped",
+      "ms": 0,
+      "detail": "the build did not load, so there is nothing to run"
+    },
+    {
+      "name": "report",
+      "status": "ok",
+      "ms": 0,
+      "detail": "rendered from this record after it was sealed (its own time is not included)"
+    }
+  ],
+  "llm": {
+    "calls": [
+      {
+        "stage": "analyzer",
+        "key": "c84e766e1d5004ced7afb459df9adcc4efcae35e60da28015ea94c12b6ba05a5",
+        "cached": true,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 14457,
+        "outputTokens": 5661,
+        "ms": 8,
+        "createdAt": "2026-12-03T03:24:45.566Z"
+      },
+      {
+        "stage": "rewriter",
+        "key": "a3a6952ae5f5253a30e1fade519d5230999c1302f9c47c8338953e4aa24b0f95",
+        "cached": true,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 5957,
+        "outputTokens": 14486,
+        "ms": 10,
+        "createdAt": "2026-12-03T03:26:06.523Z"
+      },
+      {
+        "stage": "repair-1",
+        "key": "2e1a18250a1096c0434c6dfe040c7cad1f506d99ddebae0a202dc144e9cd94b9",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 18542,
+        "outputTokens": 5059,
+        "ms": 92486,
+        "createdAt": "2026-12-03T17:49:29.807Z"
+      },
+      {
+        "stage": "repair-2",
+        "key": "c6f1f383b3c181fda86f3110c5423c3fe7d081ada309f9a5ab2953435615d9e0",
+        "cached": false,
+        "provider": "openai-compatible",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "inputTokens": 18779,
+        "outputTokens": 5239,
+        "ms": 85541,
+        "createdAt": "2026-12-03T17:50:57.617Z"
+      }
+    ],
+    "totals": {
+      "liveCalls": 2,
+      "cachedCalls": 2,
+      "liveInputTokens": 37321,
+      "liveOutputTokens": 10298,
+      "savedInputTokens": 20414,
+      "savedOutputTokens": 20147,
+      "estimatedCostUsd": null,
+      "priceConfigured": false
+    }
+  },
+  "analyzer": {
+    "inputFiles": [
+      "__Packages/Constants.as",
+      "__Packages/ControlButton.as",
+      "__Packages/Internationalizer.as",
+      "__Packages/Lander.as",
+      "__Packages/ScoreKeeper.as",
+      "__Packages/SoundMaker.as",
+      "__Packages/Util.as",
+      "DefineSprite_106/frame_1/DoAction.as",
+      "DefineSprite_115_introPlaque/frame_1/DoAction.as",
+      "DefineSprite_118/frame_1/DoAction.as",
+      "DefineSprite_120/frame_1/DoAction.as",
+      "DefineSprite_129_landingSpeedReport/frame_1/DoAction.as",
+      "DefineSprite_136/frame_1/DoAction.as",
+      "DefineSprite_139/frame_8/DoAction.as",
+      "DefineSprite_14/frame_1/DoAction.as",
+      "DefineSprite_14/frame_2/DoAction.as",
+      "DefineSprite_140_lander/frame_1/DoAction.as",
+      "DefineSprite_143_landingSpot/frame_1/DoAction.as",
+      "DefineSprite_147_scoreReadout/frame_1/DoAction.as",
+      "DefineSprite_15_myCheckBox/frame_1/DoAction.as",
+      "DefineSprite_152_boulderCrashReport/frame_1/DoAction.as",
+      "DefineSprite_23_helpButton/frame_1/DoAction.as",
+      "DefineSprite_23_helpButton/frame_2/DoAction.as",
+      "DefineSprite_23_helpButton/frame_3/DoAction.as",
+      "DefineSprite_23_helpButton/frame_4/DoAction.as",
+      "DefineSprite_23_helpButton/frame_5/DoAction.as",
+      "DefineSprite_28_ResetButton/frame_1/DoAction.as",
+      "DefineSprite_52/frame_1/DoAction.as",
+      "DefineSprite_55/frame_1/DoAction.as",
+      "DefineSprite_58/frame_1/DoAction.as",
+      "DefineSprite_93/frame_8/DoAction.as",
+      "frame_1/DoAction_2.as",
+      "frame_1/DoAction.as"
+    ],
+    "inputChars": 42520,
+    "spec": {
+      "title": "Lunar Lander Simulation",
+      "inputs": [
+        {
+          "name": "leftArrowKey",
+          "kind": "key",
+          "description": "Rotate lander counter-clockwise (3 degrees per press)"
+        },
+        {
+          "name": "rightArrowKey",
+          "kind": "key",
+          "description": "Rotate lander clockwise (3 degrees per press)"
+        },
+        {
+          "name": "upArrowKey",
+          "kind": "key",
+          "description": "Increase main thrust by 5% of max thrust"
+        },
+        {
+          "name": "downArrowKey",
+          "kind": "key",
+          "description": "Decrease main thrust by 5% of max thrust"
+        },
+        {
+          "name": "spacebarKey",
+          "kind": "key",
+          "description": "Toggle main thrust between 0 and maximum"
+        },
+        {
+          "name": "pKey",
+          "kind": "key",
+          "description": "Pause/unpause simulation"
+        },
+        {
+          "name": "rKey",
+          "kind": "key",
+          "description": "Reset simulation to initial state"
+        },
+        {
+          "name": "soundCheckbox",
+          "kind": "uiControl",
+          "description": "Toggle sound on/off"
+        },
+        {
+          "name": "vectorsCheckbox",
+          "kind": "uiControl",
+          "description": "Toggle velocity/acceleration vector arrows visibility"
+        },
+        {
+          "name": "helpButton",
+          "kind": "mouseClick",
+          "description": "Show/hide help plaque (also pauses/unpauses)"
+        },
+        {
+          "name": "resetButton",
+          "kind": "mouseClick",
+          "description": "Reset simulation"
+        },
+        {
+          "name": "startButton",
+          "kind": "mouseClick",
+          "description": "Start game from intro plaque"
+        }
+      ],
+      "state": [
+        {
+          "name": "position",
+          "type": "Object {x, y}",
+          "description": "Lander position in meters (x horizontal, y vertical from surface)"
+        },
+        {
+          "name": "velocity",
+          "type": "Object {x, y}",
+          "description": "Lander velocity in m/s"
+        },
+        {
+          "name": "acceleration",
+          "type": "Object {x, y}",
+          "description": "Lander acceleration in m/s²"
+        },
+        {
+          "name": "angle",
+          "type": "Number",
+          "description": "Lander rotation angle in radians (0 = upright)"
+        },
+        {
+          "name": "thrust",
+          "type": "Number",
+          "description": "Current main engine thrust in Newtons (0 to 45000)"
+        },
+        {
+          "name": "remainingFuel",
+          "type": "Number",
+          "description": "Remaining fuel mass in kg"
+        },
+        {
+          "name": "currentMass",
+          "type": "Number",
+          "description": "Total current mass (empty mass + fuel) in kg"
+        },
+        {
+          "name": "crashState",
+          "type": "String",
+          "description": "Landing state: 'inFlight', 'softLanded', 'hardLanded', or 'crashLanded'"
+        },
+        {
+          "name": "landingSpeed",
+          "type": "Number",
+          "description": "Speed at moment of landing (m/s), undefined while in flight"
+        },
+        {
+          "name": "boulderCrash",
+          "type": "Boolean",
+          "description": "Whether lander has collided with a boulder"
+        },
+        {
+          "name": "inMotion",
+          "type": "Boolean",
+          "description": "Whether physics simulation is running"
+        },
+        {
+          "name": "motionPaused",
+          "type": "Boolean",
+          "description": "Whether simulation is paused by user"
+        },
+        {
+          "name": "arrowsShown",
+          "type": "Boolean",
+          "description": "Whether velocity/acceleration vectors are displayed"
+        },
+        {
+          "name": "score",
+          "type": "Number",
+          "description": "Current score"
+        },
+        {
+          "name": "nbrSoftLandings",
+          "type": "Number",
+          "description": "Count of successful soft landings"
+        },
+        {
+          "name": "nbrHardLandings",
+          "type": "Number",
+          "description": "Count of hard landings"
+        },
+        {
+          "name": "nbrLandings",
+          "type": "Number",
+          "description": "Total number of landing attempts"
+        },
+        {
+          "name": "mag",
+          "type": "Number",
+          "description": "View magnification factor (1, 3, 9, etc.)"
+        },
+        {
+          "name": "Nmag",
+          "type": "Number",
+          "description": "Magnification level index"
+        },
+        {
+          "name": "view_mc._x",
+          "type": "Number",
+          "description": "View horizontal offset for camera tracking"
+        }
+      ],
+      "rules": [
+        {
+          "description": "Physics simulation runs at 25 Hz (40 ms interval) via setInterval calling evolveOneTimeStep",
+          "citation": "Lander.as:86-89"
+        },
+        {
+          "description": "Time step dt computed from getTimer() difference divided by 1000 (seconds)",
+          "citation": "Lander.as:91-92"
+        },
+        {
+          "description": "While above surface (pos.y > 0): acceleration.x = thrust * cosTheta / currentMass; acceleration.y = thrust * sinTheta / currentMass - g (g = 1.6 m/s²)",
+          "citation": "Lander.as:95-100"
+        },
+        {
+          "description": "Position updated using kinematic equations: pos += vel*dt + 0.5*accel*dt²; velocity updated: vel += accel*dt",
+          "citation": "Lander.as:108-113"
+        },
+        {
+          "description": "Fuel consumed per time step: remainingFuel -= thrust * dt / specificI (specificI = 3050 s)",
+          "citation": "Lander.as:146-147"
+        },
+        {
+          "description": "If fuel fraction < 10% and fuel low alarm not yet sounded, play fuel alarm sound once",
+          "citation": "Lander.as:148-151"
+        },
+        {
+          "description": "If fuel reaches 0 and fuel out alarm not yet sounded, play fuel alarm sound (loop mode 3)",
+          "citation": "Lander.as:152-155"
+        },
+        {
+          "description": "Current mass = empty mass (6839 kg) + remaining fuel",
+          "citation": "Lander.as:156"
+        },
+        {
+          "description": "If remaining fuel < 0, clamp to 0 and set thrust to 0",
+          "citation": "Lander.as:157-159"
+        },
+        {
+          "description": "When pos.y <= 0 while inFlight: compute landing speed = sqrt(vx² + vy²), zero velocity/acceleration, set pos.y = 0, angle = 0, cosTheta = 1, sinTheta = 0, thrust = 0",
+          "citation": "Lander.as:101-110"
+        },
+        {
+          "description": "Soft landing: landingSpeed < 2 m/s AND |angle| < 0.2 rad (~11.5°) → crashState = 'softLanded'",
+          "citation": "Lander.as:111-113"
+        },
+        {
+          "description": "Hard landing: landingSpeed < 6 m/s AND |angle| < 0.2 rad → crashState = 'hardLanded'",
+          "citation": "Lander.as:114-116"
+        },
+        {
+          "description": "Crash landing: otherwise → crashState = 'crashLanded', fuel set to 0, explosion sound played",
+          "citation": "Lander.as:117-121"
+        },
+        {
+          "description": "After landing, if pos.y <= 0 and vy < 0 and not inFlight, clamp position and zero all motion",
+          "citation": "Lander.as:113-117"
+        },
+        {
+          "description": "Left/Right arrow keys rotate lander by ±3° (π/60 rad) per press, updating cosTheta/sinTheta; only allowed when crashState != 'crashLanded'",
+          "citation": "Lander.as:185-204"
+        },
+        {
+          "description": "Side thrust animation and sound played on rotation input when not crashLanded",
+          "citation": "Lander.as:186-188,196-198"
+        },
+        {
+          "description": "Up/Down arrow keys increase/decrease thrust by 5% of maxThrust (45000 N)",
+          "citation": "frame_1/DoAction.as:157-163"
+        },
+        {
+          "description": "Spacebar toggles thrust between 0 and maxThrust",
+          "citation": "frame_1/DoAction.as:164-169"
+        },
+        {
+          "description": "Thrust clamped to [0, maxThrust]; sound adjusts: max thrust = full thrust sound loop, partial = volume proportional to thrust%, zero = thrust off sound",
+          "citation": "Lander.as:170-184"
+        },
+        {
+          "description": "P key toggles pause: stops/starts physics interval, shows/hides paused sign, stops/starts all sounds",
+          "citation": "frame_1/DoAction.as:170-183"
+        },
+        {
+          "description": "R key calls reset() which reinitializes lander position, score, clears landing marks, resets view magnification",
+          "citation": "frame_1/DoAction.as:184-187,285-300"
+        },
+        {
+          "description": "Sound checkbox toggles SoundMaker.soundOn and stops all sounds when turned off",
+          "citation": "DefineSprite_118/frame_1/DoAction.as:1-14"
+        },
+        {
+          "description": "Vectors checkbox toggles arrowsShown and visibility of velAccArrows_mc",
+          "citation": "DefineSprite_120/frame_1/DoAction.as:1-16"
+        },
+        {
+          "description": "Help button shows help plaque, pauses simulation, stops sounds; clicking again resumes",
+          "citation": "frame_1/DoAction.as:267-283"
+        },
+        {
+          "description": "Reset button calls reset()",
+          "citation": "frame_1/DoAction.as:42-43"
+        },
+        {
+          "description": "Start button on intro plaque calls startGame() which begins physics and sets onEnterFrame to updateGame",
+          "citation": "DefineSprite_115_introPlaque/frame_1/DoAction.as:1-4,frame_1/DoAction.as:223-225"
+        },
+        {
+          "description": "updateGame() runs every frame: updates view position (pos * pixPerMeter, pixPerMeter = 7), detects boulder crash, detects landing, updates gauges, handles auto-zoom",
+          "citation": "frame_1/DoAction.as:227-254"
+        },
+        {
+          "description": "Auto-zoom: if lander screen Y > 75% stage height and Nmag < 1, zoom in 3x; if lander screen Y < 5% stage height and Nmag > -2, zoom out 3x",
+          "citation": "frame_1/DoAction.as:242-249"
+        },
+        {
+          "description": "Horizontal camera tracking: keep lander between 10% and 90% of stage width",
+          "citation": "frame_1/DoAction.as:250-254"
+        },
+        {
+          "description": "Lander body rotation displayed as angle * radToDeg (radToDeg = 180/π)",
+          "citation": "frame_1/DoAction.as:255-256"
+        },
+        {
+          "description": "Thrust visual: thrust_mc _yscale = 200 * (thrust/maxThrust), alpha = 20 + 60 * (thrust/maxThrust)",
+          "citation": "frame_1/DoAction.as:257-259"
+        },
+        {
+          "description": "Velocity/acceleration arrows shown when arrowsShown: arrow width = 15 * speed magnitude, rotation = -atan2(y,x) * radToDeg",
+          "citation": "frame_1/DoAction.as:270-295"
+        },
+        {
+          "description": "Boulder crash detection: test two points at ±0.45*bodyWidth horizontally and +0.32*bodyHeight vertically from lander center against boulders_mc",
+          "citation": "frame_1/DoAction.as:297-319"
+        },
+        {
+          "description": "Right boulder hit: thrust=0, vx=-2, angle=-10°, rightDamage frame, fuel=0, boulderCrash=true",
+          "citation": "frame_1/DoAction.as:311-317"
+        },
+        {
+          "description": "Left boulder hit: thrust=0, vx=+2, angle=+10°, leftDamage frame, fuel=0, boulderCrash=true",
+          "citation": "frame_1/DoAction.as:318-324"
+        },
+        {
+          "description": "Landing detection: when crashState changes from inFlight, update score, show landingSpeedReport with landing speed and appropriate message",
+          "citation": "frame_1/DoAction.as:328-365"
+        },
+        {
+          "description": "Score update: if landed on a landingSpot not previously landed on and not crashLanded, add spotScore_arr[spotNbr] (values: 0,30,10,10,5,10,10,5,10,10,5,10,5,10,50,30); softLanded adds 10 bonus; increment soft/hard landing counters",
+          "citation": "ScoreKeeper.as:23-40"
+        },
+        {
+          "description": "Crash landing messages: if landingSpeed <= 12 m/s → 'Crash landing, legs damaged.' (bottomDamage frame); if > 12 m/s → 'Crash landing, crew killed.' (destroyed frame)",
+          "citation": "frame_1/DoAction.as:354-361"
+        },
+        {
+          "description": "Landing marks created at each landing position (landingMark1, landingMark2, ...) and cleared on reset",
+          "citation": "frame_1/DoAction.as:337-339,292-294"
+        },
+        {
+          "description": "HUD gauges updated every frame: artificial horizon rotation = angle*radToDeg, height = round(pos.y), thrust = round(thrust), range = round(pos.x), fuel gauge bar green>10% else red, vX/vY displayed with sign and one decimal",
+          "citation": "frame_1/DoAction.as:260-269,DefineSprite_52/frame_1/DoAction.as:1-16,DefineSprite_55/frame_1/DoAction.as:1-20,DefineSprite_58/frame_1/DoAction.as:1-20"
+        },
+        {
+          "description": "Score display updated after each landing",
+          "citation": "frame_1/DoAction.as:336-337"
+        },
+        {
+          "description": "Internationalizer sets all UI text fields from simStrings resource bundle (XML not provided)",
+          "citation": "Internationalizer.as:12-50"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "landerVisual",
+          "description": "Lander movie clip with body, thrust flame, side thrusters, rotation, position"
+        },
+        {
+          "name": "hudGauges",
+          "description": "GUI panel showing altitude, range, vX, vY, thrust, fuel gauge (green/red bar), artificial horizon"
+        },
+        {
+          "name": "velocityAccelerationVectors",
+          "description": "Arrow indicators for velocity and acceleration (toggled by vectors checkbox)"
+        },
+        {
+          "name": "landingReport",
+          "description": "Popup showing landing speed and result message (soft/hard/crash)"
+        },
+        {
+          "name": "boulderCrashReport",
+          "description": "Popup shown when lander hits a boulder"
+        },
+        {
+          "name": "scoreReadout",
+          "description": "Current score display"
+        },
+        {
+          "name": "landingMarks",
+          "description": "Markers placed at each landing site"
+        },
+        {
+          "name": "sounds",
+          "description": "Main thrust loop, side thrust, fuel alarms, explosion, thrust volume adjustment"
+        },
+        {
+          "name": "helpPlaque",
+          "description": "Help overlay with controls and physics explanation"
+        },
+        {
+          "name": "introPlaque",
+          "description": "Initial screen with start button"
+        },
+        {
+          "name": "pausedSign",
+          "description": "'Paused' indicator when simulation paused"
+        }
+      ],
+      "notes": [
+        "All user-facing string values (button labels, help text, messages) are loaded from an external XML resource bundle (simStrings) which was NOT included in the decompiled files. The ActionScript only contains fallback/default literals for a few strings (landingSpeed_str, softLanding_str, hardLanding_str, crashDamaged_str, crashKilled_str). Actual displayed text cannot be verified without the XML.",
+        "Library symbols (images, sounds, fonts, movie clip geometries, landing spot positions, boulder positions) are NOT included. Visual layout, collision shapes, and exact on-stage placement cannot be verified from code alone.",
+        "The simStrings keys referenced in Internationalizer.as include: altitude, range, vX, vY, thrust, fuel, full, empty, sound, vectors, score, reset, help, unpause, label1-7, start, paused, softLandingsColon, hardLandingsColon, landingSpeedEq, softLanding, hardLanding, crash1, crash2, hitBoulder, help1-3, r, p, velVector, accVector, longHelp. Their values are unknown.",
+        "The landingSpots array and spotScore_arr suggest 15 landing spots (indices 1-15), but their positions and sizes are defined in the missing library symbol 'landingSpots_mc'.",
+        "Boulder positions and shapes are defined in missing 'boulders_mc' symbol.",
+        "Sound linkage identifiers ('sideThrust', 'fuelAlarm', 'thrust', 'explode') refer to sounds in the library not provided.",
+        "The FlashCommon class (edu.colorado.phet.flashcommon.FlashCommon) and SimStrings class are external dependencies not provided.",
+        "Stage dimensions (stageW, stageH) are read from Stage.width/height at runtime; exact values unknown.",
+        "The view magnification logic uses Nmag levels -2 to 1 (zoom out 9x to zoom in 3x) but the maximum zoom constraints depend on stage size.",
+        "Lander initial position: initX=45, initY=50 (meters). This is set in frame_1/DoAction.as but could be overridden by intro plaque.",
+        "The help button has two label states (buttonLabel1='help', buttonLabel2='unpause') and 5 frames for different visual states.",
+        "The fuel gauge shows 'full' and 'empty' labels (from simStrings) and switches from green to red bar at 10% fuel.",
+        "The artificial horizon (gymbal_mc) rotates opposite to lander angle to stay level with horizon.",
+        "Landing detection uses hitTest between landerBody_mc and landingSpots children; spotNbr parsed from spot clip name (e.g., 'spot3' → 3).",
+        "The score array spotScore_arr has 16 entries (index 0-15) but spotNbr starts at 1; index 0 value is 0 (unused)."
+      ],
+      "literalStrings": [
+        {
+          "name": "landingSpeed_str",
+          "value": "Landing speed = ",
+          "citation": "frame_1/DoAction.as:382"
+        },
+        {
+          "name": "softLanding_str",
+          "value": "Soft Landing.",
+          "citation": "frame_1/DoAction.as:383"
+        },
+        {
+          "name": "hardLanding_str",
+          "value": "Hard Landing",
+          "citation": "frame_1/DoAction.as:384"
+        },
+        {
+          "name": "crashDamaged_str",
+          "value": "Crash landing, legs damaged.",
+          "citation": "frame_1/DoAction.as:385"
+        },
+        {
+          "name": "crashKilled_str",
+          "value": "Crash landing, crew killed.",
+          "citation": "frame_1/DoAction.as:386"
+        }
+      ],
+      "assumptions": []
+    }
+  },
+  "rewriter": {
+    "files": [
+      {
+        "path": "index.html",
+        "bytes": 2508
+      },
+      {
+        "path": "js/constants.js",
+        "bytes": 2571
+      },
+      {
+        "path": "js/input.js",
+        "bytes": 3244
+      },
+      {
+        "path": "js/main.js",
+        "bytes": 9864
+      },
+      {
+        "path": "js/now.js",
+        "bytes": 119
+      },
+      {
+        "path": "js/physics.js",
+        "bytes": 6123
+      },
+      {
+        "path": "js/render.js",
+        "bytes": 6483
+      },
+      {
+        "path": "js/sound.js",
+        "bytes": 632
+      },
+      {
+        "path": "js/state.js",
+        "bytes": 1338
+      },
+      {
+        "path": "strings.json",
+        "bytes": 1365
+      }
+    ],
+    "assumptions": [
+      {
+        "description": "Stage dimensions (width, height) in pixels are not provided; assumed 800x600.",
+        "choiceMade": "STAGE_WIDTH = 800, STAGE_HEIGHT = 600",
+        "citation": "BehaviorSpec notes: 'Stage dimensions (stageW, stageH) are read from Stage.width/height at runtime; exact values unknown.'"
+      },
+      {
+        "description": "Initial fuel mass not specified; assumed 1000 kg.",
+        "choiceMade": "INITIAL_FUEL = 1000 kg",
+        "citation": "BehaviorSpec state includes remainingFuel but no initial value; typical lunar lander simulations start with ~1000 kg fuel."
+      },
+      {
+        "description": "Lander physical dimensions (width, height) for boulder collision detection not provided; assumed 4m width, 3m height.",
+        "choiceMade": "LANDER_WIDTH = 4, LANDER_HEIGHT = 3",
+        "citation": "BehaviorSpec rules mention '0.45*bodyWidth' and '0.32*bodyHeight' but actual bodyWidth/bodyHeight unknown."
+      },
+      {
+        "description": "Landing spot positions, sizes, and count not provided; assumed 15 spots evenly spaced with scores from spotScore_arr.",
+        "choiceMade": "Created LANDING_SPOTS array with 15 entries, x positions every ~70m, width 10m, score from spotScore_arr.",
+        "citation": "BehaviorSpec notes: 'landingSpots array and spotScore_arr suggest 15 landing spots (indices 1-15), but their positions and sizes are defined in the missing library symbol.'"
+      },
+      {
+        "description": "Boulder positions and shapes not provided; assumed three boulders at arbitrary positions.",
+        "choiceMade": "Created BOULDERS array with three circles at (200,10), (500,15), (800,5) with radii 5,7,4 meters.",
+        "citation": "BehaviorSpec notes: 'Boulder positions and shapes are defined in missing boulders_mc symbol.'"
+      },
+      {
+        "description": "Sound implementation details (Web Audio API) not specified; implemented stub functions that log to console.",
+        "choiceMade": "sound.js provides placeholder functions; no actual audio playback.",
+        "citation": "BehaviorSpec notes: 'Sound linkage identifiers refer to sounds in the library not provided.'"
+      },
+      {
+        "description": "Help plaque and intro plaque content not provided; used placeholder strings from strings.json.",
+        "choiceMade": "Created minimal help/intro text using string keys from Internationalizer.as list.",
+        "citation": "BehaviorSpec notes: 'The simStrings keys referenced in Internationalizer.as include: ... help1-3, longHelp. Their values are unknown.'"
+      },
+      {
+        "description": "Landing detection uses hitTest between landerBody_mc and landingSpots children; implemented as simple x-range overlap.",
+        "choiceMade": "Lander considered landed on spot if its x position within spot's x ± width/2.",
+        "citation": "BehaviorSpec notes: 'Landing detection uses hitTest between landerBody_mc and landingSpots children; spotNbr parsed from spot clip name.'"
+      },
+      {
+        "description": "Auto-zoom logic uses Nmag levels -2 to 1 with factor 3; implemented MAG_LEVELS array accordingly.",
+        "choiceMade": "MAG_LEVELS = [1/9, 1/3, 1, 3] corresponding to Nmag = -2, -1, 0, 1.",
+        "citation": "BehaviorSpec rules: 'Auto-zoom: if lander screen Y > 75% stage height and Nmag < 1, zoom in 3x; if lander screen Y < 5% stage height and Nmag > -2, zoom out 3x.'"
+      },
+      {
+        "description": "Fuel low alarm threshold at 10% of initial fuel; implemented using INITIAL_FUEL constant.",
+        "choiceMade": "Fuel fraction = remainingFuel / INITIAL_FUEL; alarm when < 0.1.",
+        "citation": "BehaviorSpec rules: 'If fuel fraction < 10% and fuel low alarm not yet sounded, play fuel alarm sound once.'"
+      },
+      {
+        "description": "Score array spotScore_arr has 16 entries (index 0-15) but spotNbr starts at 1; index 0 value is 0 (unused). Used as provided.",
+        "choiceMade": "spotScore_arr = [0,30,10,10,5,10,10,5,10,10,5,10,5,10,50,30] mapped to spots 1-15.",
+        "citation": "BehaviorSpec notes: 'The score array spotScore_arr has 16 entries (index 0-15) but spotNbr starts at 1; index 0 value is 0 (unused).'"
+      },
+      {
+        "description": "The physics loop uses setTimeout to approximate 25 Hz (40 ms) with variable dt computed from actual elapsed time, per BehaviorSpec.",
+        "choiceMade": "physicsLoop uses setTimeout with PHYSICS_INTERVAL_MS = 40, but dt = (now - lastPhysicsTime)/1000.",
+        "citation": "BehaviorSpec rules: 'Physics simulation runs at 25 Hz (40 ms interval) via setInterval calling evolveOneTimeStep' and 'Time step dt computed from getTimer() difference divided by 1000 (seconds)'."
+      },
+      {
+        "description": "The simulation uses two separate loops: physics loop (fixed interval) and render loop (requestAnimationFrame), as required.",
+        "choiceMade": "physicsLoop and renderLoop are separate functions, started independently.",
+        "citation": "Requirement #5: 'If the BehaviorSpec describes two different update rates ... implement them as two separate, separately-named functions/loops'."
+      },
+      {
+        "description": "All user-visible text placed in strings.json, including literalStrings from BehaviorSpec and placeholders for unknown simStrings keys.",
+        "choiceMade": "strings.json contains all keys from Internationalizer.as list plus the five literalStrings.",
+        "citation": "Requirement #2: 'All user-visible text must live in a single strings.json file' and BehaviorSpec literalStrings."
+      },
+      {
+        "description": "Game logic implemented as pure functions (stepPhysics, handleKeyDown, etc.) with no DOM access or side effects.",
+        "choiceMade": "stepPhysics is pure; input handlers mutate state but are separate from physics; render reads state only.",
+        "citation": "Requirement #3: 'Game/simulation logic ... must be written as pure functions'."
+      },
+      {
+        "description": "Time accessed only via exported now() function (in now.js).",
+        "choiceMade": "now.js exports now() using performance.now(); physicsLoop and other time-sensitive code use now().",
+        "citation": "Requirement #4: 'Any code that needs elapsed time must go through a single exported now() function'."
+      },
+      {
+        "description": "strings.json cannot be imported as an ES module due to strict MIME type checking; loaded at runtime via fetch() instead.",
+        "choiceMade": "main.js uses fetch('../strings.json') to load strings asynchronously before initializing UI and starting loops.",
+        "citation": "Load check error: 'Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"application/json\"'."
+      }
+    ],
+    "buildDir": "work\\convert-live2\\bfcc79493c0c7d18\\build"
+  },
+  "loadCheck": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": false,
+        "errors": [
+          "console.error: Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"application/json\". Strict MIME type checking is enforced for module scripts per HTML spec. at build/strings.json:1"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 2,
+        "ok": false,
+        "errors": [
+          "pageerror: SyntaxError: Identifier 'MAG_LEVELS' has already been declared"
+        ],
+        "warnings": []
+      },
+      {
+        "attempt": 3,
+        "ok": false,
+        "errors": [
+          "HTTP 404 for strings.json",
+          "console.error: Failed to load strings.json: Error: HTTP 404 at loadStrings (http://127.0.0.1:58819/build/js/main.js:44:29) at build/js/main.js:47"
+        ],
+        "warnings": []
+      }
+    ],
+    "finalOk": false
+  },
+  "verification": {
+    "status": "SKIPPED",
+    "reason": "the build did not load, so there is nothing to run",
+    "scenarios": []
+  },
+  "distance": {
+    "headline": "The generated build never loaded cleanly, so no behavior was compared with the original. Distance from the original: not measurable; the build is not usable as it stands.",
+    "facts": [
+      "Analyzer produced a BehaviorSpec with 42 rules, 5 literal strings, 0 assumptions and 15 open notes from 33 source files.",
+      "Rewriter produced 10 files and recorded 17 assumptions.",
+      "The build did NOT load cleanly after 3 attempt(s): HTTP 404 for strings.json | console.error: Failed to load strings.json: Error: HTTP 404 at loadStrings (http://127.0.0.1:58819/build/js/main.js:44:29) at build/js/main.js:47."
+    ],
+    "notMeasured": [
+      "Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).",
+      "Audio: sound effects are not compared.",
+      "Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).",
+      "Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.",
+      "The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec."
+    ]
+  },
+  "honestyNotes": [
+    "2 of 4 LLM calls were replayed from the local SHA-256 cache: the model was not re-run for them, and the token counts shown for them are those of the original call, not new spend.",
+    "Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.",
+    "The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.",
+    "A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.",
+    "Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as \"in flight\" or unobservable."
+  ],
+  "outcome": "completed",
+  "failure": null
+}

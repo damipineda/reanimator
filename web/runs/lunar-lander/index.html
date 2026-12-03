@@ -19,6 +19,7 @@ details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
 <body>
 <nav><a href="../index.html">All real-model conversions</a> | <a href="../../index.html">Main demo</a></nav>
 <h1>PhET Lunar Lander</h1>
+
 <p>Converted by <code>reanimator convert</code> with a real model:
  <code>nvidia/nemotron-3-ultra-550b-a55b:free</code> via <code>openrouter.ai</code> (live-api), on 2026-12-03.
  Input <code>lunar-lander.swf</code>, 369,662 bytes, SHA-256 <code>bfcc79493c0c7d18...</code>.</p>
@@ -36,7 +37,8 @@ details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
  placed one folder up (<a href="strings.json">strings.json</a>).</div>
 <p class="muted">Model-written code, shown exactly as generated. Click inside the frame first so it receives key presses. <a href="build/index.html" target="_blank" rel="noopener">Open in a new tab</a>.</p>
 <iframe class="game" src="build/index.html" title="Generated build: PhET Lunar Lander"></iframe>
-<h2>Checked by hand</h2><ul><li>Opened in Chromium: the lander falls from 50 m; after about 4 s it is at 37 m with vY = -6.5 m/s, which matches lunar gravity (1.62 m/s² × 4 s).</li><li>Graphics are primitive: a triangle for the lander, a line for the ground and one landing zone. The readouts on the left overlap the attitude circle and the Sound checkbox.</li><li>Bug the load check missed: the code loads its strings with fetch(&#39;../strings.json&#39;), which only works when the build sits at a server root. See the note above the game.</li></ul>
+<div class="banner warn">Follow-up: after this bug, the load check was changed to serve builds below the server root. The same conversion, re-run with the stricter check, no longer passes. <a href="../lunar-lander-strict/index.html">See the follow-up run</a>.</div>
+<h2>Checked by hand</h2><ul><li>Opened in Chromium: the lander falls from 50 m; after about 4 s it is at 37 m with vY = -6.5 m/s, which matches lunar gravity (1.62 m/s² × 4 s).</li><li>Graphics are primitive: a triangle for the lander, a line for the ground and one landing zone. The readouts on the left overlap the attitude circle and the Sound checkbox.</li><li>Bug the load check missed: the code loads its strings with fetch(&#39;../strings.json&#39;), which only works when the build sits at a server root. See the note above the game. This led to a stricter load check; see the follow-up run.</li></ul>
 <h2>Verification (scripted scenarios, original played in Ruffle)</h2>
 <table><tr><th>Scenario</th><th>Result</th><th>Original</th><th>Generated build</th><th>Notes</th></tr>
 <tr><td>crash-tilt</td><td class="PASS">PASS</td><td>landed=true, 12.7-12.7 m/s over 3 of 3 readable run(s)</td><td>crashLanded, 12.7 m/s</td><td></td></tr><tr><td>free-fall</td><td class="PASS">PASS</td><td>landed=true, 12.7-12.7 m/s over 3 of 3 readable run(s)</td><td>crashLanded, 12.7 m/s</td><td></td></tr><tr><td>soft-landing</td><td class="FAIL">FAIL</td><td>landed=true, 0-0 m/s over 1 of 3 readable run(s)</td><td>inFlight</td><td>Episode-ended mismatch: one side landed/crashed by the final checkpoint and the other had not - see detail.originalLandedByEnd/rebuildLanded.</td></tr>

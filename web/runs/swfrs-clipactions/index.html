@@ -19,6 +19,7 @@ details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
 <body>
 <nav><a href="../index.html">All real-model conversions</a> | <a href="../../index.html">Main demo</a></nav>
 <h1>swf-rs test: PlaceObject2-ClipActions-CS6.swf</h1>
+
 <p>Converted by <code>reanimator convert</code> with a real model:
  <code>nvidia/nemotron-3-ultra-550b-a55b:free</code> via <code>openrouter.ai</code> (live-api), on 2026-12-03.
  Input <code>PlaceObject2-ClipActions-CS6.swf</code>, 163 bytes, SHA-256 <code>2e94c1fe1f2e43ab...</code>.</p>
@@ -33,6 +34,7 @@ details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
 
 <p class="muted">Model-written code, shown exactly as generated. Click inside the frame first so it receives key presses. <a href="build/index.html" target="_blank" rel="noopener">Open in a new tab</a>.</p>
 <iframe class="game small" src="build/index.html" title="Generated build: swf-rs test: PlaceObject2-ClipActions-CS6.swf"></iframe>
+
 <h2>Checked by hand</h2><ul><li>Opened in Chromium: &quot;C&quot; is appended on every frame (onClipEvent(enterFrame)), and pressing the &quot;c&quot; key appends &quot;B&quot; (on(keyPress &quot;c&quot;)).</li><li>One mouse click on the blue clip appended &quot;A&quot; twice, once on press and once on release, because the handler is on(release, press). That is what the source asks for; it was not compared against the original in a Flash player.</li><li>The first repair replaced strings.json with a strings.js module, so this build cannot be translated with `reanimator localize`.</li></ul>
 
 <h2>Pipeline stages</h2>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swf-rs test: PlaceObject2-ClipActions-CS6.swf, second run from a fresh clone - Reanimator</title><style>
+body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 24px auto; padding: 0 16px; color: #1a1a1a; line-height: 1.5; }
+h1 { font-size: 1.6em; margin: 0 0 6px; } h2 { font-size: 1.2em; margin: 26px 0 8px; }
+code, pre { background: #f0f0f0; border-radius: 3px; } code { padding: 1px 5px; } pre { padding: 10px; overflow-x: auto; font-size: 0.9em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92em; margin: 6px 0 12px; display: block; overflow-x: auto; }
+code { overflow-wrap: anywhere; } iframe { max-width: 100%; }
+th, td { border: 1px solid #ddd; padding: 5px 8px; text-align: left; vertical-align: top; } th { background: #f4f4f4; }
+.banner { padding: 10px 14px; border-radius: 4px; margin: 12px 0; border-left: 6px solid #999; background: #f7f7f7; }
+.banner.bad { border-left-color: #b31d1d; background: #fdf1f1; } .banner.warn { border-left-color: #b26b00; background: #fff6e8; }
+.banner.ok { border-left-color: #1a7f37; background: #eef8f0; }
+.PASS { color: #1a7f37; font-weight: 600; } .FAIL, .failed { color: #b31d1d; font-weight: 600; } .SKIPPED, .skipped { color: #777; }
+iframe.game { width: 100%; height: 640px; border: 1px solid #ccc; border-radius: 4px; background: #000; }
+iframe.small { height: 520px; background: #fff; }
+.muted { color: #555; font-size: 0.9em; } nav { margin-bottom: 14px; font-size: 0.95em; }
+details { margin: 8px 0; } summary { cursor: pointer; font-weight: 600; }
+</style></head>
+<body>
+<nav><a href="../index.html">All real-model conversions</a> | <a href="../../index.html">Main demo</a></nav>
+<h1>swf-rs test: PlaceObject2-ClipActions-CS6.swf, second run from a fresh clone</h1>
+<p>Run by following the README &quot;Try it yourself&quot; steps on a fresh clone (git clone, npm ci, npm run setup, then convert) with a new cache, so every model call was live. Same model as the first run, different code: this time the first build loaded without any repair.</p>
+<p>Converted by <code>reanimator convert</code> with a real model:
+ <code>nvidia/nemotron-3-ultra-550b-a55b:free</code> via <code>openrouter.ai</code> (live-api), on 2026-12-03.
+ Input <code>PlaceObject2-ClipActions-CS6.swf</code>, 163 bytes, SHA-256 <code>2e94c1fe1f2e43ab...</code>.</p>
+<div class="banner warn"><strong>Converted, NOT verified.</strong> There are no scripted scenarios for this file, so nothing compares it with the original automatically. What is listed under "Checked by hand" was observed by a person in a browser.</div>
+<ul>
+<li><strong>Time:</strong> 159.8 s end to end.</li>
+<li><strong>Model calls:</strong> 2 live, 0 cached; 2,860 tokens in, 5,506 out. Cost: $0 (free model; no price configured).</li>
+<li><strong>Repairs:</strong> 0 (the first build loaded).</li>
+<li><strong>Output:</strong> 10 files, 7 assumptions recorded by the Rewriter.</li>
+</ul>
+<h2>The generated build</h2>
+
+<p class="muted">Model-written code, shown exactly as generated. Click inside the frame first so it receives key presses. <a href="build/index.html" target="_blank" rel="noopener">Open in a new tab</a>.</p>
+<iframe class="game small" src="build/index.html" title="Generated build: swf-rs test: PlaceObject2-ClipActions-CS6.swf, second run from a fresh clone"></iframe>
+
+<h2>Checked by hand</h2><ul><li>Opened in Chromium (console lines counted): &quot;[trace] C&quot; on every frame; a click on the clip added two &quot;[trace] A&quot; lines (press and release); the &quot;c&quot; key added one &quot;[trace] B&quot;. Same behaviour as the first run.</li><li>Unlike the first run, the trace goes only to the browser console (F12), not to the page. The clip is labelled &quot;position/size unknown&quot;, because the model was not given the clip geometry, and the help box partly covers it.</li></ul>
+
+<h2>Pipeline stages</h2>
+<table><tr><th>Stage</th><th>Status</th><th>Time</th><th>Detail</th></tr><tr><td>extract</td><td class="ok">ok</td><td>2.4 s</td><td>3 files exported with FFDec</td></tr><tr><td>analyzer</td><td class="ok">ok</td><td>23.9 s</td><td>3 rules from 3 files (0 library files, 0 chars, not sent)</td></tr><tr><td>rewriter</td><td class="ok">ok</td><td>130.8 s</td><td>10 files, 7 assumptions recorded</td></tr><tr><td>loadCheck</td><td class="ok">ok</td><td>2.6 s</td><td>loaded cleanly on the first attempt</td></tr><tr><td>verify</td><td class="skipped">skipped</td><td>0.0 s</td><td>no scenarios found at scenarios\PlaceObject2-ClipActions-CS6</td></tr><tr><td>report</td><td class="ok">ok</td><td>0.0 s</td><td>rendered from this record after it was sealed (its own time is not included)</td></tr></table>
+<h2>Model calls</h2>
+<table><tr><th>Call</th><th>Live/cached</th><th>Tokens in</th><th>Tokens out</th><th>Time</th></tr><tr><td>analyzer</td><td>live</td><td>1,148</td><td>902</td><td>23.9 s</td></tr><tr><td>rewriter</td><td>live</td><td>1,712</td><td>4,604</td><td>130.8 s</td></tr></table>
+<h2>Headless load check</h2>
+<table><tr><th>Attempt</th><th>Result</th><th>Errors</th></tr><tr><td>first build</td><td class="PASS">loaded</td><td>-</td></tr></table>
+<h2>What was measured, and what was not</h2>
+<ul><li>Analyzer produced a BehaviorSpec with 3 rules, 3 literal strings, 0 assumptions and 4 open notes from 3 source files.</li><li>Rewriter produced 10 files and recorded 7 assumptions.</li><li>The build loaded in a headless browser without errors (first attempt).</li></ul>
+<details><summary>Not measured (5)</summary><ul><li>Visual similarity: art, layout, colours and animation are not compared pixel-by-pixel (the original is read through OCR of numeric readouts only).</li><li>Audio: sound effects are not compared.</li><li>Any behavior outside the scripted scenarios run here (other key sequences, pause/reset, boulder collisions, scoring over several landings).</li><li>Anything the Analyzer was not shown: images, sounds, symbol geometry/placement (e.g. landing-zone positions) and the movie text resources are not sent to it, so the pipeline cannot reproduce them.</li><li>The scenarios themselves were written by hand for one sample; they are not generated from the BehaviorSpec.</li></ul></details>
+<details><summary>Honesty notes (4)</summary><ul><li>Model output is not deterministic: a live re-run (cache disabled or cleared) can produce different code and a different verdict.</li><li>The Analyzer saw only application ActionScript (see the file list). Images, sounds, symbol geometry/placement data and movie text resources were not sent to it.</li><li>A clean headless load only proves the page starts without errors; it says nothing about whether it behaves like the original.</li><li>Scenario outcomes are read from the generated build through its visible text only; a build that paraphrases or hides its messages would read as &quot;in flight&quot; or unobservable.</li></ul></details>
+<h2>Original ActionScript (extracted with FFDec)</h2>
+<p class="muted"><code>scripts/scripts/frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as</code></p><pre>on(keyPress &quot;c&quot;){
+   trace(&quot;B&quot;);
+}
+</pre><p class="muted"><code>scripts/scripts/frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as</code></p><pre>on(release,press){
+   trace(&quot;A&quot;);
+}
+</pre><p class="muted"><code>scripts/scripts/frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as</code></p><pre>onClipEvent(enterFrame){
+   trace(&quot;C&quot;);
+}
+</pre>
+<h2>What the model understood</h2>
+<details><summary>BehaviorSpec rules written by the Analyzer (3)</summary><ul><li>When the &#39;c&#39; key is pressed, trace the string &#39;B&#39; to the output console <span class="muted">(frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(keyPress c).as:1-3)</span></li><li>When the mouse is pressed or released over the clip, trace the string &#39;A&#39; to the output console <span class="muted">(frame_1/PlaceObject2_2_1/CLIPACTIONRECORD on(release,press).as:1-3)</span></li><li>On every frame enterFrame event, trace the string &#39;C&#39; to the output console <span class="muted">(frame_1/PlaceObject2_2_1/CLIPACTIONRECORD onClipEvent(enterFrame).as:1-3)</span></li></ul></details>
+<details><summary>Analyzer notes: open questions it could not resolve (4)</summary><ul><li>No library files, images, sounds, fonts, symbol geometry, or placement data were provided. The on-stage position, size, and visual appearance of the clip (PlaceObject2_2_1) are unknown.</li><li>The clip action records suggest this is a movie clip instance placed on frame 1 of the main timeline, but the parent timeline structure is not provided.</li><li>The trace() calls are debugging outputs; no visible UI changes or user-facing text rendering occurs in the provided code.</li><li>No variables, persistent state, or complex logic are present in the given files.</li></ul></details>
+<details open><summary>Assumptions the Rewriter made to fill gaps (7)</summary>
+<table><tr><th>Gap</th><th>Choice made</th><th>Reason given</th></tr><tr><td>Clip visual appearance, position, and size</td><td>Created a 120x80px blue rectangle at (100,100) with label &#39;Clip (position/size unknown)&#39; and a red &#39;POSITION/SIZE UNKNOWN&#39; watermark. The BehaviorSpec explicitly states these are unknown.</td><td class="muted">BehaviorSpec.notes[0]: &#39;The on-stage position, size, and visual appearance of the clip (PlaceObject2_2_1) are unknown.&#39;</td></tr><tr><td>Frame rate for enterFrame loop</td><td>Assumed 24 FPS (1000/24 ≈ 41.67ms per frame), which was the common default frame rate for Flash movies. The BehaviorSpec does not specify a frame rate.</td><td class="muted">BehaviorSpec.rules[2]: &#39;On every frame enterFrame event&#39; - no frame rate given.</td></tr><tr><td>Mouse event target scope and release behavior</td><td>Mouse events are attached to the canvas. Press triggers trace &#39;A&#39; immediately on mousedown over clip. Release triggers trace &#39;A&#39; only if mouseup occurs over the clip AND the press started on the clip (mouseDownOnClip flag). This matches Flash&#39;s on(release, press) semantics where both events fire when the interaction occurs over the clip.</td><td class="muted">BehaviorSpec.inputs[1]: &#39;Mouse press and release events on the clip trigger a trace output&#39;; BehaviorSpec.rules[1]: &#39;When the mouse is pressed or released over the clip&#39;</td></tr><tr><td>Keyboard event scope</td><td>Key listener attached to window (global). Pressing &#39;c&#39; or &#39;C&#39; anywhere triggers trace &#39;B&#39;. Flash&#39;s on(keyPress c) typically required the clip or movie to have focus; we assume global for accessibility.</td><td class="muted">BehaviorSpec.inputs[0]: &#39;Pressing the &#39;c&#39; key triggers a trace output&#39;</td></tr><tr><td>Trace output destination</td><td>Trace strings (&#39;A&#39;, &#39;B&#39;, &#39;C&#39;) are written to browser console via console.log with &#39;[trace] &#39; prefix. Original Flash trace() wrote to debug output console; no UI rendering of trace output occurs per BehaviorSpec.outputs[0].</td><td class="muted">BehaviorSpec.outputs[0]: &#39;Text strings &#39;A&#39;, &#39;B&#39;, or &#39;C&#39; written to the Flash debug output console via trace()&#39;</td></tr><tr><td>Separate render loop vs enterFrame loop</td><td>Implemented two separate loops: renderLoop (requestAnimationFrame, ~60fps) for visual updates, and enterFrameLoop (fixed 24fps interval) for the onClipEvent(enterFrame) trace &#39;C&#39;. This satisfies requirement #5 for different update rates.</td><td class="muted">BehaviorSpec.rules[2] (enterFrame) vs visual rendering needs; Rewriter requirement #5</td></tr><tr><td>No persistent state</td><td>State object is empty ({}) as per BehaviorSpec.state = []. Logic functions accept and return state but do not mutate or persist anything.</td><td class="muted">BehaviorSpec.state: []</td></tr></table></details>
+<h2>Raw files</h2>
+<ul><li><a href="report.html">Pipeline report (report.html)</a></li><li><a href="run-record.json">Run record (run-record.json)</a></li></ul>
+<p class="muted"><strong>Attribution.</strong> The input is a test file from
+ <a href="https://github.com/Herschel/swf-rs/tree/1f85a779acc001ade1faad72b45e3fbe6e97a3ca/tests/swfs">swf-rs</a> (MIT/Apache-2.0). The extracted ActionScript shown above is copied from it under the MIT license
+ (<a href="source/LICENSE-MIT.txt">license text</a>). The .swf itself is not included in this repository.</p>
+
+</body></html>
