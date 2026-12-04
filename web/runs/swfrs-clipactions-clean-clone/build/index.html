@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Interactive Clip with Key and Mouse Tracing</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: system-ui, sans-serif; 
+      background: #f5f5f5; 
+      overflow: hidden;
+      height: 100vh;
+    }
+    #sim-canvas { 
+      display: block; 
+      background: #fff; 
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    #info {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.4;
+      pointer-events: none;
+      z-index: 10;
+      max-width: 300px;
+    }
+    #info kbd {
+      background: rgba(255,255,255,0.2);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sim-canvas"></canvas>
+  <div id="info">
+    <strong>Interactive Clip Reconstruction</strong><br>
+    Press <kbd>C</kbd> → traces <code>B</code><br>
+    Click/release on clip → traces <code>A</code><br>
+    Every frame (enterFrame) → traces <code>C</code><br>
+    <em>Open browser console to see trace output.</em>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

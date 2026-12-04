@@ -1,0 +1,8 @@
+{
+  "trace_A": "A",
+  "trace_B": "B",
+  "trace_C": "C",
+  "ui_title": "Simple Event Tracing Clip",
+  "ui_clip_label": "Clip Instance (click or release)",
+  "ui_trace_label": "Trace Output:"
+}

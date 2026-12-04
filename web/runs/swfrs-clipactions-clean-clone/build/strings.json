@@ -1,0 +1,7 @@
+{
+  "traceKeyPress": "B",
+  "traceMousePressRelease": "A",
+  "traceEnterFrame": "C",
+  "clipLabel": "Clip (position/size unknown)",
+  "windowTitle": "Simple Interactive Clip with Key and Mouse Tracing"
+}

@@ -35,3 +35,6 @@ eng.traineddata
 /uploads/
 # FFDec and other tools downloaded by npm run setup (src/setup/setup.mjs).
 /tools/
+# The demo pages publish generated builds under web/runs/<run>/build/ (see src/demo/build-run-pages.mjs);
+# the generic build/ rule above must not drop them from the published site.
+!/web/runs/*/build/

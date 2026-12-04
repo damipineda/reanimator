@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lunar Lander Simulation</title>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: sans-serif; background: #000; color: #fff; }
+    #canvas { display: block; background: #000; }
+    #ui { position: absolute; top: 10px; left: 10px; z-index: 10; display: flex; gap: 10px; align-items: center; }
+    #ui label { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+    #ui button { padding: 4px 8px; font-size: 14px; background: #333; color: #fff; border: 1px solid #555; cursor: pointer; }
+    #ui button:hover { background: #555; }
+    #helpPlaque, #introPlaque { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.9); padding: 20px; border: 2px solid #fff; border-radius: 8px; max-width: 400px; text-align: center; z-index: 20; display: none; }
+    #helpPlaque button, #introPlaque button { margin-top: 10px; padding: 8px 16px; font-size: 16px; }
+    #pausedSign { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 32px; color: #f00; text-shadow: 0 0 10px #f00; display: none; z-index: 15; }
+    #landingReport { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); padding: 15px; border: 2px solid #fff; border-radius: 8px; text-align: center; display: none; z-index: 15; }
+    #boulderCrashReport { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); background: rgba(200,0,0,0.8); padding: 15px; border: 2px solid #fff; border-radius: 8px; text-align: center; display: none; z-index: 15; }
+    #scoreReadout { position: absolute; top: 10px; right: 10px; font-size: 18px; z-index: 10; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="ui">
+    <label><input type="checkbox" id="soundCheckbox" checked> <span id="soundLabel"></span></label>
+    <label><input type="checkbox" id="vectorsCheckbox"> <span id="vectorsLabel"></span></label>
+    <button id="helpButton"></button>
+    <button id="resetButton"></button>
+  </div>
+  <div id="pausedSign"></div>
+  <div id="helpPlaque">
+    <div id="helpContent"></div>
+    <button id="helpCloseButton"></button>
+  </div>
+  <div id="introPlaque">
+    <div id="introContent"></div>
+    <button id="startButton"></button>
+  </div>
+  <div id="landingReport"></div>
+  <div id="boulderCrashReport"></div>
+  <div id="scoreReadout"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

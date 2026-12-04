@@ -309,3 +309,13 @@ for (const run of RUNS) {
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), buildIndex(entries, rejectedRows()));
 console.log(`wrote ${rel(path.join(OUT, 'index.html'))}`);
+
+// Guard: a published file that git ignores would exist locally but 404 on GitHub Pages
+// (this happened once: a generic `build/` rule in .gitignore dropped every generated build).
+const { execFileSync } = await import('node:child_process');
+const published = walk(OUT).map(rel);
+let ignored = '';
+try { ignored = execFileSync('git', ['check-ignore', '--stdin'], { cwd: REPO, input: published.join('\n') }).toString().trim(); }
+catch (e) { if (e.status !== 1) throw e; }  // exit 1 = nothing ignored
+if (ignored) { console.error(`ERROR: these published files are ignored by git and would 404 online:\n${ignored}`); process.exit(1); }
+console.log(`checked: none of the ${published.length} published files is ignored by git`);
