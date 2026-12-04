@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // One-command setup for a fresh clone: `npm run setup`.
 // Plain Node ESM, no dependencies, idempotent: every step checks first and
 // never overwrites an existing file. Prints a checklist and the next commands.
